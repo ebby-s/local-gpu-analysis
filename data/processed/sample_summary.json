@@ -1,0 +1,13 @@
+{
+  "snapshot_date": "2026-12-15",
+  "targeted_searches": 65,
+  "matched_cards_reviewed": 773,
+  "excluded": 131,
+  "clean_listings": 642,
+  "duplicate_offers_removed": 8,
+  "unique_offers": 634,
+  "ranked_gpus": 48,
+  "low_sample_gpus": 3,
+  "spec_rows": 51,
+  "min_offers_for_ranking": 3
+}
