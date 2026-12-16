@@ -1,10 +1,27 @@
-# Used GPU price/performance for LLM inference (eBay UK → London)
+# Used GPU price/performance for LLM inference — market snapshots
 
-Snapshot: **15 December 2026**. Scope: AMD and NVIDIA GPUs with **≥16GB VRAM**, Pascal or newer, used Buy-It-Now listings on eBay UK delivered to London (SW1A 1AA), priced in GBP.
+This repository contains two dated used-GPU market analyses built on the same methodology and interactive Plotly notebook style. Both are public, aggregate-only analyses: they contain **no seller identifiers, listing-level records, item URLs or raw page captures**.
 
-This repository is a public, aggregate-only analysis. It contains **no seller identifiers, listing-level records, item URLs or raw page captures**.
+| Market | Snapshot | Where |
+|---|---|---|
+| **eBay UK → London** | 15 December 2026 | Repository root — [notebook](gpu_comparison.ipynb) · [offline HTML](gpu_comparison_interactive.html) · [REPORT.md](REPORT.md) · [FP16_AUDIT.md](FP16_AUDIT.md) |
+| **Xianyu China (mainland)** | 16 December 2026 | [`china/`](china/) — [notebook](china/gpu_comparison.ipynb) · [offline HTML](china/gpu_comparison_interactive.html) · [REPORT.md](china/REPORT.md) · [FP16_AUDIT.md](china/FP16_AUDIT.md) · [china/README.md](china/README.md) |
 
-## Start here
+## Xianyu China snapshot — 16 December 2026
+
+The China analysis builds on the same spec/FP16 audit approach and lives under [`china/`](china/). It covers 43 ranked NVIDIA/AMD add-in cards (≥16GB VRAM, Pascal or newer, n≥3 valid Xianyu listings) plus 2 reference-only modded cards, with **515 listing observations** and asking-price medians in CNY.
+
+- **Top balanced value:** Tesla V100 16GB (SXM2/PCIe mix) at ¥1,575 (score 100); Tesla T10 16GB at ¥1,599 (#2); modded RTX 2080 Ti 22GB at ¥3,000 (#3, best 20GB+ value).
+- **AMD 16–24GB value:** RX 7800 XT 16GB ¥3,288 (#4), RX 7900 XT 20GB ¥4,388 (#5), RX 9070 XT 16GB ¥5,864 (#6), RX 7900 XTX 24GB ¥6,499 (#9).
+- **24GB/32GB/48GB/64GB:** RTX 3090 24GB ¥9,200 (#18); V100 32GB ¥5,700 (#7); modded RTX 4080 SUPER 32GB ¥13,100 (#20); Radeon PRO W7900 48GB ¥14,681 (#29); modded RTX 4090D 48GB ¥27,500 (#31); MI210 64GB ¥18,500 (#23).
+- **Tracked high-VRAM mods:** RTX 2080 Ti 22GB, RTX 4080 SUPER 32GB, RTX 4090D 48GB, CMP 170HX 40GB/64GB. **Reference-only mods** (not ranked): RTX 3090 48GB ~¥18,000 and RTX 4090 48GB ~¥25,080.
+- **Read more:** [china/README.md](china/README.md) · [china/REPORT.md](china/REPORT.md) · [china/FP16_AUDIT.md](china/FP16_AUDIT.md).
+
+## eBay UK snapshot — 15 December 2026
+
+Scope: AMD and NVIDIA GPUs with **≥16GB VRAM**, Pascal or newer, used Buy-It-Now listings on eBay UK delivered to London (SW1A 1AA), priced in GBP.
+
+### Start here
 
 - **[gpu_comparison.ipynb](gpu_comparison.ipynb)** — interactive Plotly notebook: each performance metric vs cost, derived value metrics vs cost, and a combined 3D value plot (VRAM/£100 × GB/s per £ × TFLOPS per £). Hover for concise specs and value ratios, zoom, toggle legend entries and rotate the 3D chart.
 - **[gpu_comparison_interactive.html](gpu_comparison_interactive.html)** — self-contained offline HTML of all eight interactive charts (Plotly.js inlined), including the 3D value plot.

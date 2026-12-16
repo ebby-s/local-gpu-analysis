@@ -1,0 +1,29 @@
+{
+  "snapshot_date": "2026-12-16",
+  "quote_date_min": "2026-11-30",
+  "quote_date_max": "2026-12-16",
+  "market": "Xianyu (Goofish) mainland China, active listing asking prices",
+  "tracked_products_reviewed": 64,
+  "included_tracked_products": 43,
+  "reference_only_products": 2,
+  "total_cards_in_comparison": 45,
+  "xianyu_listing_observations": 515,
+  "tracked_quote_median_age_days": 0.0,
+  "tracked_quote_oldest_days": 16,
+  "excluded_products": 21,
+  "fx_gbp_per_cny": 0.1162,
+  "fx_usd_per_cny": 0.1492,
+  "price_definition": "Xianyu active-listing median (VRAMGlass); asking prices, not sold prices, excluding shipping, import duties and platform fees.",
+  "source_note": "VRAMGlass method: active Xianyu listings, median, one offer per seller, >=3 valid listings, filters accessories/whole systems/mislabelled/outliers, 6-hour refresh; non-Xianyu markets are tracked separately. Reference-only mod cards are from press/community or supplier aggregators and are not ranked.",
+  "ranked_cards": 43,
+  "reference_only_cards": 2,
+  "main_listing_observations": 515,
+  "main_median_price_cny": 13700.0,
+  "main_price_range_cny": [
+    1300.0,
+    119525.0
+  ],
+  "main_median_price_gbp": 1591.94,
+  "balanced_method": "geometric mean of bandwidth-per-CNY1000 index and FP16-dense-per-CNY1000 index, each scaled to best=100; ranked cards only",
+  "value_ratio_units": "GB/s per CNY 1,000; FP16 dense TFLOPS per CNY 1,000; GB VRAM per CNY 1,000"
+}
