@@ -42,30 +42,49 @@ def load_and_compute() -> tuple[pd.DataFrame, pd.DataFrame]:
     d["price_usd"] = d["price"] * float(fx["usd_per_cny"])
     d["price_per_gb_cny"] = d["price"] / d["vram_gb"]
 
+    # Best dense compute among FP16, BF16, TF32 and FP32 (no 2:4 sparsity).
+    # Ties keep the earlier format in priority order FP16 > BF16 > TF32 > FP32.
+    def select_compute(row):
+        candidates = [
+            ("FP16", row.get("fp16_dense_tflops"), row.get("fp16_basis")),
+            ("BF16", row.get("bf16_dense_tflops"), "BF16 Tensor Core/Matrix dense"),
+            ("TF32", row.get("tf32_dense_tflops"), "TF32 Tensor Core dense"),
+            ("FP32", row.get("fp32_dense_tflops"), "FP32 vector (CUDA/stream processors)"),
+        ]
+        best = None
+        for fmt, value, basis in candidates:
+            if pd.notna(value) and (best is None or float(value) > best[1] + 1e-9):
+                best = (fmt, float(value), basis)
+        if best is None:
+            raise ValueError(f"No dense compute value for {row.get('sku')}")
+        return pd.Series({"compute_format": best[0], "compute_dense_tflops": best[1], "compute_basis": best[2]})
+
+    d = pd.concat([d, d.apply(select_compute, axis=1)], axis=1)
+
     # Value ratios, expressed per CNY 1,000 so the numbers are easy to read.
     d["bw_per_1000cny"] = d["bandwidth_gbs"] / d["price"] * 1000
-    d["fp16_per_1000cny"] = d["fp16_dense_tflops"] / d["price"] * 1000
+    d["compute_per_1000cny"] = d["compute_dense_tflops"] / d["price"] * 1000
     d["gb_per_1000cny"] = d["vram_gb"] / d["price"] * 1000
     d["cny_per_100gbs"] = d["price"] / (d["bandwidth_gbs"] / 100)
-    d["cny_per_tflops"] = d["price"] / d["fp16_dense_tflops"]
-    d["tflops_per_w"] = d["fp16_dense_tflops"] / d["tdp_w"]
+    d["cny_per_tflops"] = d["price"] / d["compute_dense_tflops"]
+    d["tflops_per_w"] = d["compute_dense_tflops"] / d["tdp_w"]
     d["gbps_per_w"] = d["bandwidth_gbs"] / d["tdp_w"]
 
     main = d[d["main"]].copy()
-    for col in ["bw_per_1000cny", "fp16_per_1000cny", "gb_per_1000cny"]:
+    for col in ["bw_per_1000cny", "compute_per_1000cny", "gb_per_1000cny"]:
         main[col + "_idx"] = main[col] / main[col].max() * 100
-    main["balanced"] = np.sqrt(main["bw_per_1000cny_idx"] * main["fp16_per_1000cny_idx"])
+    main["balanced"] = np.sqrt(main["bw_per_1000cny_idx"] * main["compute_per_1000cny_idx"])
     main["rank_balanced"] = main["balanced"].rank(ascending=False, method="min").astype(int)
     main["rank_bw_value"] = main["bw_per_1000cny"].rank(ascending=False, method="min").astype(int)
-    main["rank_fp16_value"] = main["fp16_per_1000cny"].rank(ascending=False, method="min").astype(int)
+    main["rank_compute_value"] = main["compute_per_1000cny"].rank(ascending=False, method="min").astype(int)
     main["rank_vram_value"] = main["gb_per_1000cny"].rank(ascending=False, method="min").astype(int)
     main["rank_price"] = main["price"].rank(ascending=True, method="min").astype(int)
     main["rank_price_per_gb"] = main["price_per_gb_cny"].rank(ascending=True, method="min").astype(int)
 
     d = d.merge(
         main[[
-            "sku", "bw_per_1000cny_idx", "fp16_per_1000cny_idx", "gb_per_1000cny_idx", "balanced",
-            "rank_balanced", "rank_bw_value", "rank_fp16_value", "rank_vram_value", "rank_price", "rank_price_per_gb",
+            "sku", "bw_per_1000cny_idx", "compute_per_1000cny_idx", "gb_per_1000cny_idx", "balanced",
+            "rank_balanced", "rank_bw_value", "rank_compute_value", "rank_vram_value", "rank_price", "rank_price_per_gb",
         ]],
         on="sku", how="left",
     )
@@ -77,13 +96,15 @@ def load_and_compute() -> tuple[pd.DataFrame, pd.DataFrame]:
 def save_tables(d: pd.DataFrame, main: pd.DataFrame) -> None:
     out_cols = [
         "sku", "name", "short", "vendor", "architecture", "release_year", "vram_gb", "memory_type",
-        "bus_bits", "bandwidth_gbs", "fp16_dense_tflops", "fp16_basis", "fp16_vector_tflops", "tdp_w",
+        "bus_bits", "bandwidth_gbs", "fp16_dense_tflops", "fp16_basis", "fp16_vector_tflops",
+        "bf16_dense_tflops", "tf32_dense_tflops", "fp32_dense_tflops", "compute_format",
+        "compute_dense_tflops", "compute_basis", "tdp_w",
         "form_factor", "cooling", "modded", "main", "price_kind", "n", "price_cny", "price_low_cny",
         "price_high_cny", "price_gbp", "price_usd", "price_per_gb_cny", "quote_date", "quote_age_days",
         "price_usd_vramglass", "source_sku", "source_name", "source", "source_url", "source_note",
-        "bw_per_1000cny", "fp16_per_1000cny", "gb_per_1000cny", "cny_per_100gbs", "cny_per_tflops",
-        "tflops_per_w", "gbps_per_w", "bw_per_1000cny_idx", "fp16_per_1000cny_idx", "gb_per_1000cny_idx",
-        "balanced", "rank_balanced", "rank_bw_value", "rank_fp16_value", "rank_vram_value", "rank_price",
+        "bw_per_1000cny", "compute_per_1000cny", "gb_per_1000cny", "cny_per_100gbs", "cny_per_tflops",
+        "tflops_per_w", "gbps_per_w", "bw_per_1000cny_idx", "compute_per_1000cny_idx", "gb_per_1000cny_idx",
+        "balanced", "rank_balanced", "rank_bw_value", "rank_compute_value", "rank_vram_value", "rank_price",
         "rank_price_per_gb", "llm_notes", "spec_source",
     ]
     d[out_cols].to_csv(PROC / "gpu_comparison.csv", index=False)
@@ -99,8 +120,8 @@ def save_tables(d: pd.DataFrame, main: pd.DataFrame) -> None:
         "main_median_price_cny": float(main["price"].median()),
         "main_price_range_cny": [float(main["price"].min()), float(main["price"].max())],
         "main_median_price_gbp": float(main["price_gbp"].median()),
-        "balanced_method": "geometric mean of bandwidth-per-CNY1000 index and FP16-dense-per-CNY1000 index, each scaled to best=100; ranked cards only",
-        "value_ratio_units": "GB/s per CNY 1,000; FP16 dense TFLOPS per CNY 1,000; GB VRAM per CNY 1,000",
+        "balanced_method": "geometric mean of bandwidth-per-CNY1000 index and peak-dense-compute-per-CNY1000 index (best of FP16/BF16/TF32/FP32), each scaled to best=100; ranked cards only",
+        "value_ratio_units": "GB/s per CNY 1,000; peak dense compute TFLOPS per CNY 1,000 (best of FP16/BF16/TF32/FP32); GB VRAM per CNY 1,000",
     })
     (PROC / "sample_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
 
@@ -221,13 +242,13 @@ def make_charts(d: pd.DataFrame, main: pd.DataFrame) -> None:
     fig.savefig(CHARTS / "bandwidth_vs_price.png", bbox_inches="tight")
     plt.close(fig)
 
-    # ---------- 2. FP16 dense vs price ----------
+    # ---------- 2. Peak dense compute vs price ----------
     fig, ax = plt.subplots(figsize=(11.8, 7.6))
     for vendor, g in main.groupby("vendor"):
-        ax.scatter(g["price"], g["fp16_dense_tflops"], s=g["vram_gb"] * 8 + 35, alpha=0.80,
+        ax.scatter(g["price"], g["compute_dense_tflops"], s=g["vram_gb"] * 8 + 35, alpha=0.80,
                    color=COLORS[vendor], edgecolor="white", linewidth=0.8, label=vendor, zorder=3)
     for vendor, g in d[~d["main"]].groupby("vendor"):
-        ax.scatter(g["price"], g["fp16_dense_tflops"], s=g["vram_gb"] * 8 + 35, marker="D", facecolors="none",
+        ax.scatter(g["price"], g["compute_dense_tflops"], s=g["vram_gb"] * 8 + 35, marker="D", facecolors="none",
                    edgecolors=COLORS[vendor], linewidth=1.7, label=f"{vendor} - reference only", zorder=4)
     xs = np.geomspace(1000, 150000, 400)
     for k in [1, 3, 10, 30, 100]:
@@ -248,15 +269,15 @@ def make_charts(d: pd.DataFrame, main: pd.DataFrame) -> None:
             continue
         r = by.loc[sku]
         label = "RTX 4090 24GB / 4090 48GB (ref)" if sku == "rtx_4090_48gb_mod" else r["short"]
-        annotate(ax, r["price"], r["fp16_dense_tflops"], label, off,
+        annotate(ax, r["price"], r["compute_dense_tflops"], label, off,
                  ha="right" if off[0] < 0 else "left", va="top" if off[1] < 0 else "bottom")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(950, 170000)
     ax.set_ylim(0.10, 800)
     ax.set_xlabel("Median Xianyu asking price (CNY, log scale)")
-    ax.set_ylabel("FP16 dense peak compute (TFLOPS, log scale)")
-    ax.set_title(f"FP16 dense compute vs price: Xianyu China active listings, {SNAPSHOT}")
+    ax.set_ylabel("Peak dense compute (TFLOPS, log scale)")
+    ax.set_title(f"Peak dense compute vs price (best of FP16/BF16/TF32/FP32): Xianyu China active listings, {SNAPSHOT}")
     ax.grid(True, which="both", ls=":", lw=0.5, alpha=0.35)
     ticks = [1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 50000, 100000]
     ax.set_xticks(ticks)
@@ -277,7 +298,7 @@ def make_charts(d: pd.DataFrame, main: pd.DataFrame) -> None:
     ax.legend(handles=size_handles, loc="lower right", frameon=True, title="VRAM", fontsize=7.5,
               labelspacing=1.2, borderpad=0.7)
     fig.text(0.01, 0.01,
-             "Dense FP16: no 2:4 sparsity. NVIDIA Tensor Core dense, AMD Matrix Core/Matrix dense where available, otherwise packed vector FP16. P40's 0.183 TFLOPS is the 1:64 FP16 rate. Dashed lines = 1, 3, 10, 30 and 100 TFLOPS per CNY 1,000.",
+             "Peak dense compute = max of FP16, BF16, TF32 and FP32 (no 2:4 sparsity). Dashed lines = 1, 3, 10, 30 and 100 TFLOPS per CNY 1,000. P40 uses FP32 (11.76 TFLOPS); its FP16 rate is 0.183 TFLOPS (1:64).",
              fontsize=7.0, color="#555555")
     fig.tight_layout(rect=[0, 0.025, 1, 1])
     fig.savefig(CHARTS / "fp16_vs_price.png", bbox_inches="tight")
@@ -287,7 +308,7 @@ def make_charts(d: pd.DataFrame, main: pd.DataFrame) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(17.2, 7.6))
     panels = [
         ("bw_per_1000cny", "Bandwidth per CNY 1,000\n(GB/s per ¥1,000)", "{:.0f}"),
-        ("fp16_per_1000cny", "FP16 dense per CNY 1,000\n(TFLOPS per ¥1,000)", "{:.2f}"),
+        ("compute_per_1000cny", "Peak dense compute per CNY 1,000\n(TFLOPS per ¥1,000)", "{:.2f}"),
         ("gb_per_1000cny", "VRAM per CNY 1,000\n(GB per ¥1,000)", "{:.2f}"),
     ]
     for ax, (col, title, fmt) in zip(axes, panels):
@@ -329,11 +350,11 @@ def make_charts(d: pd.DataFrame, main: pd.DataFrame) -> None:
         ax.text(bar.get_width() + 0.8, bar.get_y() + bar.get_height() / 2,
                 f"{r['balanced']:.1f}  ({fy(r['price'])})", va="center", fontsize=7.8, color="#222222")
     ax.set_xlim(0, 112)
-    ax.set_xlabel("Balanced value score (geometric mean of bandwidth-per-¥1,000 and FP16-per-¥1,000 indices; best = 100)")
+    ax.set_xlabel("Balanced value score (geometric mean of bandwidth-per-¥1,000 and peak-dense-compute-per-¥1,000 indices; best = 100)")
     ax.set_title(f"Best balanced price/performance for LLM inference\n(Xianyu China active listings, {SNAPSHOT})")
     ax.grid(axis="x", ls=":", lw=0.5, alpha=0.4)
     fig.text(0.01, 0.01,
-             "Score balances decode-relevant bandwidth per yuan and compute-relevant FP16 dense per yuan. It does not price software support, cooling, adapters, modding risk or warranty.",
+             "Score balances decode-relevant bandwidth per yuan and compute-relevant peak dense compute per yuan (best of FP16/BF16/TF32/FP32). It does not price software support, cooling, adapters, modding risk or warranty.",
              fontsize=7.3, color="#555555")
     fig.tight_layout(rect=[0, 0.025, 1, 1])
     fig.savefig(CHARTS / "balanced_ranking.png", bbox_inches="tight")
@@ -346,14 +367,14 @@ def main() -> None:
     make_charts(d, main_df)
     make_report(d, main_df, ROOT, SNAPSHOT, QUOTE_WINDOW)
     print(f"Loaded {len(d)} cards: {len(main_df)} ranked + {(~d['main']).sum()} reference-only")
-    cols = ["sku", "short", "modded", "price_cny", "bandwidth_gbs", "fp16_dense_tflops", "vram_gb",
-            "bw_per_1000cny", "fp16_per_1000cny", "gb_per_1000cny", "balanced", "rank_balanced"]
+    cols = ["sku", "short", "modded", "price_cny", "bandwidth_gbs", "compute_dense_tflops", "compute_format", "vram_gb",
+            "bw_per_1000cny", "compute_per_1000cny", "gb_per_1000cny", "balanced", "rank_balanced"]
     print("\nTop 20 balanced:")
     print(main_df.head(20)[cols].to_string(index=False))
     print("\nTop 10 by bandwidth/¥1,000:")
     print(main_df.nlargest(10, "bw_per_1000cny")[["sku", "price_cny", "bw_per_1000cny", "rank_balanced"]].to_string(index=False))
-    print("\nTop 10 by FP16/¥1,000:")
-    print(main_df.nlargest(10, "fp16_per_1000cny")[["sku", "price_cny", "fp16_per_1000cny", "rank_balanced"]].to_string(index=False))
+    print("\nTop 10 by peak dense compute/¥1,000:")
+    print(main_df.nlargest(10, "compute_per_1000cny")[["sku", "price_cny", "compute_dense_tflops", "compute_format", "compute_per_1000cny", "rank_balanced"]].to_string(index=False))
     print("\nTop 10 by GB/¥1,000:")
     print(main_df.nlargest(10, "gb_per_1000cny")[["sku", "price_cny", "gb_per_1000cny", "rank_balanced"]].to_string(index=False))
 

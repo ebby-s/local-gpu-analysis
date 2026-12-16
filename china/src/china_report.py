@@ -38,10 +38,10 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
         return f"{(a / b - 1) * 100:+.0f}%"
 
     max_bw = float(main["bw_per_1000cny"].max())
-    max_fp = float(main["fp16_per_1000cny"].max())
+    max_compute = float(main["compute_per_1000cny"].max())
 
     def hyp_bal(r: pd.Series) -> float:
-        return float(np.sqrt(r["bw_per_1000cny"] / max_bw * r["fp16_per_1000cny"] / max_fp) * 100)
+        return float(np.sqrt(r["bw_per_1000cny"] / max_bw * r["compute_per_1000cny"] / max_compute) * 100)
 
     # ---------------- modded / reference cards table ----------------
     mod_order = [
@@ -64,13 +64,13 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
         bal = f"{r['balanced']:.1f} (#{int(r['rank_balanced'])})" if is_main else f"— (hyp. {hyp_bal(r):.1f})"
         oos = "mod" if is_main else "ref"
         mod_rows.append([
-            r["short"], str(int(r["vram_gb"])), f"{r['bandwidth_gbs']:,.0f}", f"{r['fp16_dense_tflops']:,.1f}",
+            r["short"], str(int(r["vram_gb"])), f"{r['bandwidth_gbs']:,.0f}", f"{r['compute_dense_tflops']:,.1f} ({r['compute_format']})",
             fy(sku), fg(sku), (f"{int(r['n'])}" if is_main else "ref"), f"¥{r['price_per_gb_cny']:,.0f}",
-            f"{r['bw_per_1000cny']:,.1f}", f"{r['fp16_per_1000cny']:,.2f}", f"{r['gb_per_1000cny']:,.2f}",
+            f"{r['bw_per_1000cny']:,.1f}", f"{r['compute_per_1000cny']:,.2f}", f"{r['gb_per_1000cny']:,.2f}",
             bal, mod_read[sku],
         ])
     mod_table = md_table(
-        ["GPU", "VRAM GB", "BW GB/s", "FP16 dense TF", "Price CNY", "≈GBP", "n", "¥ per GB",
+        ["GPU", "VRAM GB", "BW GB/s", "Peak dense TF (fmt)", "Price CNY", "≈GBP", "n", "¥ per GB",
          "GB/s per ¥1,000", "TFLOPS per ¥1,000", "GB per ¥1,000", "Balanced (rank)", "Read"],
         mod_rows,
         ["---", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---", "---"],
@@ -82,12 +82,12 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
         top_rows.append([
             f"{int(r['rank_balanced'])}. {r['short']}", r["vendor"],
             f"{int(r['vram_gb'])}" + (" mod" if r["modded"] else ""),
-            f"{r['bandwidth_gbs']:,.0f}", f"{r['fp16_dense_tflops']:,.1f}", f"{r['tdp_w']:,.0f}",
+            f"{r['bandwidth_gbs']:,.0f}", f"{r['compute_dense_tflops']:,.1f} ({r['compute_format']})", f"{r['tdp_w']:,.0f}",
             fy(r["sku"]), fg(r["sku"]), f"{int(r['n'])}", f"{r['bw_per_1000cny']:,.1f}",
-            f"{r['fp16_per_1000cny']:,.2f}", f"{r['gb_per_1000cny']:,.2f}", f"{r['balanced']:.1f}",
+            f"{r['compute_per_1000cny']:,.2f}", f"{r['gb_per_1000cny']:,.2f}", f"{r['balanced']:.1f}",
         ])
     top20_table = md_table(
-        ["Rank / GPU", "Vendor", "VRAM GB", "BW GB/s", "FP16 dense TF", "TDP W", "Price CNY", "≈GBP", "n",
+        ["Rank / GPU", "Vendor", "VRAM GB", "BW GB/s", "Peak dense TF (fmt)", "TDP W", "Price CNY", "≈GBP", "n",
          "GB/s per ¥1,000", "TFLOPS per ¥1,000", "GB per ¥1,000", "Balanced"],
         top_rows,
         ["---", "---", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:"],
@@ -98,13 +98,13 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
     for _, r in main.sort_values("rank_balanced").iterrows():
         full_rows.append([
             str(int(r["rank_balanced"])), r["short"], r["vendor"], r["architecture"] + (" (mod)" if r["modded"] else ""),
-            f"{int(r['vram_gb'])}", f"{r['bandwidth_gbs']:,.0f}", f"{r['fp16_dense_tflops']:,.1f}",
+            f"{int(r['vram_gb'])}", f"{r['bandwidth_gbs']:,.0f}", f"{r['compute_dense_tflops']:,.1f} ({r['compute_format']})",
             f"{r['tdp_w']:,.0f}", fy(r["sku"]), fg(r["sku"]), f"{int(r['n'])}", str(int(r["quote_age_days"])),
-            f"{r['bw_per_1000cny']:,.1f}", f"{r['fp16_per_1000cny']:,.2f}", f"{r['gb_per_1000cny']:,.2f}",
+            f"{r['bw_per_1000cny']:,.1f}", f"{r['compute_per_1000cny']:,.2f}", f"{r['gb_per_1000cny']:,.2f}",
             f"¥{r['price_per_gb_cny']:,.0f}", f"{r['balanced']:.1f}",
         ])
     full_table = md_table(
-        ["#", "GPU", "Vendor", "Architecture", "VRAM GB", "BW GB/s", "FP16 dense TF", "TDP W", "Price CNY",
+        ["#", "GPU", "Vendor", "Architecture", "VRAM GB", "BW GB/s", "Peak dense TF (fmt)", "TDP W", "Price CNY",
          "≈GBP", "n", "Quote age d", "GB/s per ¥1,000", "TFLOPS per ¥1,000", "GB per ¥1,000", "¥ per GB", "Balanced"],
         full_rows,
         ["---:", "---", "---", "---", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:"],
@@ -114,13 +114,13 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
     ref_rows = []
     for _, r in refs.sort_values("price_cny").iterrows():
         ref_rows.append([
-            r["short"], str(int(r["vram_gb"])), f"{r['bandwidth_gbs']:,.0f}", f"{r['fp16_dense_tflops']:,.1f}",
+            r["short"], str(int(r["vram_gb"])), f"{r['bandwidth_gbs']:,.0f}", f"{r['compute_dense_tflops']:,.1f} ({r['compute_format']})",
             fy(r["sku"]), fg(r["sku"]), str(int(r["quote_age_days"])),
-            f"¥{r['price_per_gb_cny']:,.0f}", f"{r['bw_per_1000cny']:,.1f}", f"{r['fp16_per_1000cny']:,.2f}",
+            f"¥{r['price_per_gb_cny']:,.0f}", f"{r['bw_per_1000cny']:,.1f}", f"{r['compute_per_1000cny']:,.2f}",
             f"{r['gb_per_1000cny']:,.2f}", f"{hyp_bal(r):.1f}", r["source_note"],
         ])
     ref_table = md_table(
-        ["GPU", "VRAM GB", "BW GB/s", "FP16 dense TF", "Ref price CNY", "≈GBP", "Age d", "¥ per GB",
+        ["GPU", "VRAM GB", "BW GB/s", "Peak dense TF (fmt)", "Ref price CNY", "≈GBP", "Age d", "¥ per GB",
          "GB/s per ¥1,000", "TFLOPS per ¥1,000", "GB per ¥1,000", "Hyp. balanced", "Source / caveat"],
         ref_rows,
         ["---", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---:", "---"],
@@ -148,7 +148,7 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
          "Best value among actively cooled 16GB consumer cards."],
         ["Best 16GB CUDA all-rounder", "GeForce RTX 4070 Ti SUPER 16GB",
          fy("rtx_4070_ti_super_16gb"),
-         f"Score {val('rtx_4070_ti_super_16gb','balanced','.1f')}; 672 GB/s, 176.4 TFLOPS dense, 285W, CUDA/FP8. RTX 4080 16GB costs {pct(by.loc['rtx_4080_16gb','price_cny'], by.loc['rtx_4070_ti_super_16gb','price_cny'])} more for +11% bandwidth and +10% FP16.",
+         f"Score {val('rtx_4070_ti_super_16gb','balanced','.1f')}; 672 GB/s, 176.4 TFLOPS dense, 285W, CUDA/FP8. RTX 4080 16GB costs {pct(by.loc['rtx_4080_16gb','price_cny'], by.loc['rtx_4070_ti_super_16gb','price_cny'])} more for +11% bandwidth and +10% peak dense compute.",
          "Best balanced CUDA 16GB card here; 24GB cards cost more."],
         ["Best 20GB+ value (modded)", "GeForce RTX 2080 Ti 22GB (mod)",
          fy("rtx_2080_ti_22gb_mod"),
@@ -165,7 +165,7 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
         ["Best 24GB non-CUDA value", "Radeon RX 7900 XTX 24GB",
          fy("rx_7900_xtx_24gb"),
          f"Score {val('rx_7900_xtx_24gb','balanced','.1f')}; 960 GB/s, 122.8 TFLOPS dense Matrix, 24GB, 355W. ROCm/Vulkan only.",
-         "Cheaper than RTX 3090 and higher on bandwidth/FP16 per yuan."],
+         "Cheaper than RTX 3090 and higher on bandwidth/compute per yuan."],
         ["Best 24GB CUDA compute", "GeForce RTX 4090 24GB / RTX 5090 D V2 24GB",
          f"{fy('rtx_4090_24gb')} / {fy('rtx_5090_d_v2_24gb')}",
          f"4090: 1008 GB/s, 330.3 TFLOPS dense, 450W. 5090 D V2: 1344 GB/s, 296.9 TFLOPS dense, 575W. Both are ~2.7-2.9x the RTX 3090 price.",
@@ -180,7 +180,7 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
          "Good 32GB compute/bandwidth, but software and stock are niche."],
         ["Best 32GB capacity/bandwidth bargain (AMD)", "Radeon Instinct MI50 32GB",
          fy("mi50_32gb"),
-         f"Score {val('mi50_32gb','balanced','.1f')}; 32GB HBM2, 1 TB/s, but only 26.5 TFLOPS dense packed-vector FP16, no matrix cores/BF16. Passive; legacy gfx906 ROCm.",
+         f"Score {val('mi50_32gb','balanced','.1f')}; 32GB HBM2, 1 TB/s, but only 26.5 TFLOPS peak dense compute (packed-vector FP16), no matrix cores/BF16. Passive; legacy gfx906 ROCm.",
          "Buy for capacity and bandwidth, not prompt-processing speed."],
         ["Best modern 32GB CUDA (modded)", "GeForce RTX 4080 SUPER 32GB (mod)",
          fy("rtx_4080_super_32gb_mod"),
@@ -210,10 +210,10 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
          f"{fy('rtx_pro_5000_blackwell_72gb')} / {fy('rtx_pro_6000d_84gb')} / {fy('rtx_pro_6000_blackwell_96gb')}",
          "72GB: 1344 GB/s, 258 TFLOPS dense, 300W. 84GB: 1398 GB/s, 385.2 TFLOPS, 600W. 96GB: 1792 GB/s, 500 TFLOPS, 600W. All active, CUDA/BF16/FP8.",
          "Big-capacity CUDA without mod/unlock risk, at halo prices."],
-        ["Cheapest 24GB capacity only", "Tesla P40 24GB",
+        ["Cheapest 24GB (FP32 compute / quantized capacity)", "Tesla P40 24GB",
          fy("p40_24gb"),
-         f"Score {val('p40_24gb','balanced','.1f')} (last); {val('p40_24gb','gb_per_1000cny','.1f')} GB per ¥1,000 and ¥{val('p40_24gb','price_per_gb_cny','.0f')}/GB, but FP16 is only 0.183 TFLOPS (1:64 rate), 346 GB/s, no tensor cores, passive.",
-         "Only for quantized GGUF/llama.cpp capacity builds."],
+         f"Score {val('p40_24gb','balanced','.1f')} (#{int(by.loc['p40_24gb','rank_balanced'])}); {val('p40_24gb','gb_per_1000cny','.1f')} GB per ¥1,000 and ¥{val('p40_24gb','price_per_gb_cny','.0f')}/GB. Best dense compute is FP32 11.76 TFLOPS (its FP16 rate is 0.183 TFLOPS, 1/64); 346 GB/s, no tensor cores, passive.",
+         "Strong capacity/FP32 value; avoid if your workload needs tensor cores, BF16 or fast FP16."],
         ["Fastest consumer / halo", "GeForce RTX 5090 32GB / RTX PRO 6000 Blackwell 96GB",
          f"{fy('rtx_5090_32gb')} / {fy('rtx_pro_6000_blackwell_96gb')}",
          "5090: 32GB, 1792 GB/s, 419.2 TFLOPS dense, 575W. PRO 6000: 96GB, 1792 GB/s, 500 TFLOPS dense, 600W.",
@@ -254,15 +254,16 @@ def make_report(d: pd.DataFrame, main: pd.DataFrame, root: Path, snapshot: str, 
 ## 1. Executive summary
 
 - **Sample.** {n_main} NVIDIA/AMD cards with at least 3 valid Xianyu listings are ranked; {len(refs)} reference-only modded cards (RTX 3090 48GB, RTX 4090 48GB) are shown as hollow diamonds and excluded from the ranking. The tracked cards have **{sum_n:,} listing observations**. The median asking price is **¥{main['price_cny'].median():,.0f}** (range ¥{main['price_cny'].min():,.0f}–¥{main['price_cny'].max():,.0f}; about £{main['price_gbp'].median():,.0f}). These are **asking prices, not sold prices**.
-- **Top balanced value: Tesla V100 16GB (SXM2/PCIe mix) at {fy('v100_16gb_xianyu')} ({fg('v100_16gb_xianyu')} equivalent), n={int(by.loc['v100_16gb_xianyu','n'])}.** It scores {val('v100_16gb_xianyu','balanced','.1f')}/100 on the balanced index, with {val('v100_16gb_xianyu','bw_per_1000cny','.1f')} GB/s per ¥1,000, {val('v100_16gb_xianyu','fp16_per_1000cny','.1f')} TFLOPS per ¥1,000 and {val('v100_16gb_xianyu','gb_per_1000cny','.2f')} GB per ¥1,000. **Caveat:** the tracker aggregates a mixed pool: SXM2 modules are bare and need an adapter/cooler or SXM2 baseboard, while PCIe cards are plug-and-play passive cards; Volta has no BF16.
-- **Tesla T10 16GB at {fy('tesla_t10_16gb')} is the surprise runner-up (score {val('tesla_t10_16gb','balanced','.1f')}).** It delivers {val('tesla_t10_16gb','bw_per_1000cny','.1f')} GB/s per ¥1,000 and {val('tesla_t10_16gb','fp16_per_1000cny','.1f')} TFLOPS per ¥1,000 from 403 GB/s and 80 TFLOPS dense FP16, at 150W. It is a passive single-slot ex-cloud card with no display outputs, no public NVIDIA datasheet and a patched Windows driver requirement; verify 16GB and add cooling.
+- **Compute metric — best dense format:** each GPU is scored on the highest **dense** compute among **FP16, BF16, TF32 and FP32** (no 2:4 sparsity). FP16 is the highest format for every card in this snapshot except the **Tesla P40**, where FP32 (11.76 TFLOPS) replaces its very weak FP16 rate (0.183 TFLOPS).
+- **Top balanced value: Tesla V100 16GB (SXM2/PCIe mix) at {fy('v100_16gb_xianyu')} ({fg('v100_16gb_xianyu')} equivalent), n={int(by.loc['v100_16gb_xianyu','n'])}.** It scores {val('v100_16gb_xianyu','balanced','.1f')}/100 on the balanced index, with {val('v100_16gb_xianyu','bw_per_1000cny','.1f')} GB/s per ¥1,000, {val('v100_16gb_xianyu','compute_per_1000cny','.1f')} TFLOPS per ¥1,000 and {val('v100_16gb_xianyu','gb_per_1000cny','.2f')} GB per ¥1,000. **Caveat:** the tracker aggregates a mixed pool: SXM2 modules are bare and need an adapter/cooler or SXM2 baseboard, while PCIe cards are plug-and-play passive cards; Volta has no BF16.
+- **Tesla T10 16GB at {fy('tesla_t10_16gb')} is the surprise runner-up (score {val('tesla_t10_16gb','balanced','.1f')}).** It delivers {val('tesla_t10_16gb','bw_per_1000cny','.1f')} GB/s per ¥1,000 and {val('tesla_t10_16gb','compute_per_1000cny','.1f')} TFLOPS per ¥1,000 from 403 GB/s and 80 TFLOPS dense FP16, at 150W. It is a passive single-slot ex-cloud card with no display outputs, no public NVIDIA datasheet and a patched Windows driver requirement; verify 16GB and add cooling.
 - **The modded RTX 2080 Ti 22GB is the best 20GB+ value in the snapshot: {fy('rtx_2080_ti_22gb_mod')}, score {val('rtx_2080_ti_22gb_mod','balanced','.1f')}, rank #{int(by.loc['rtx_2080_ti_22gb_mod','rank_balanced'])}.** It gives 22GB, 616 GB/s and 107.6 TFLOPS dense FP16 for about **¥{val('rtx_2080_ti_22gb_mod','price_per_gb_cny','.0f')}/GB** — roughly 2.8x cheaper per GB than RTX 3090 24GB (¥{val('rtx_3090_24gb','price_per_gb_cny','.0f')}/GB). There is no factory warranty; Turing lacks BF16/FP8; check 22GB and memory stability.
 - **AMD cards dominate the actively cooled 16-24GB value ranks.** RX 7800 XT 16GB at {fy('rx_7800_xt_16gb')} (rank #{int(by.loc['rx_7800_xt_16gb','rank_balanced'])}, score {val('rx_7800_xt_16gb','balanced','.1f')}), RX 7900 XT 20GB at {fy('rx_7900_xt_20gb')} (rank #{int(by.loc['rx_7900_xt_20gb','rank_balanced'])}, score {val('rx_7900_xt_20gb','balanced','.1f')}) and RX 9070 XT 16GB at {fy('rx_9070_xt_16gb')} (rank #{int(by.loc['rx_9070_xt_16gb','rank_balanced'])}, score {val('rx_9070_xt_16gb','balanced','.1f')}) all combine 624-800 GB/s with 74.6-195 TFLOPS dense FP16 Matrix. They have no CUDA; check ROCm support for your model/backend.
-- **Among 24GB CUDA cards, the RTX 3090 is still the mainstream pick at {fy('rtx_3090_24gb')} (rank #{int(by.loc['rtx_3090_24gb','rank_balanced'])}, score {val('rtx_3090_24gb','balanced','.1f')}).** RX 7900 XTX 24GB is cheaper at {fy('rx_7900_xtx_24gb')} (rank #{int(by.loc['rx_7900_xtx_24gb','rank_balanced'])}, score {val('rx_7900_xtx_24gb','balanced','.1f')}) and better on bandwidth/FP16 per yuan, but has no CUDA. RTX 4090 24GB costs {fy('rtx_4090_24gb')} (rank #{int(by.loc['rtx_4090_24gb','rank_balanced'])}) — about {by.loc['rtx_4090_24gb','price_cny'] / by.loc['rtx_3090_24gb','price_cny']:.1f}x the 3090 for {pct(by.loc['rtx_4090_24gb','bandwidth_gbs'], by.loc['rtx_3090_24gb','bandwidth_gbs'])} bandwidth and {pct(by.loc['rtx_4090_24gb','fp16_dense_tflops'], by.loc['rtx_3090_24gb','fp16_dense_tflops'])} FP16 dense. RTX 5090 D V2 24GB at {fy('rtx_5090_d_v2_24gb')} offers 1344 GB/s and 296.9 TFLOPS dense instead, at 575W.
+- **Among 24GB CUDA cards, the RTX 3090 is still the mainstream pick at {fy('rtx_3090_24gb')} (rank #{int(by.loc['rtx_3090_24gb','rank_balanced'])}, score {val('rtx_3090_24gb','balanced','.1f')}).** RX 7900 XTX 24GB is cheaper at {fy('rx_7900_xtx_24gb')} (rank #{int(by.loc['rx_7900_xtx_24gb','rank_balanced'])}, score {val('rx_7900_xtx_24gb','balanced','.1f')}) and better on bandwidth/compute per yuan, but has no CUDA. RTX 4090 24GB costs {fy('rtx_4090_24gb')} (rank #{int(by.loc['rtx_4090_24gb','rank_balanced'])}) — about {by.loc['rtx_4090_24gb','price_cny'] / by.loc['rtx_3090_24gb','price_cny']:.1f}x the 3090 for {pct(by.loc['rtx_4090_24gb','bandwidth_gbs'], by.loc['rtx_3090_24gb','bandwidth_gbs'])} bandwidth and {pct(by.loc['rtx_4090_24gb','compute_dense_tflops'], by.loc['rtx_3090_24gb','compute_dense_tflops'])} peak dense compute. RTX 5090 D V2 24GB at {fy('rtx_5090_d_v2_24gb')} offers 1344 GB/s and 296.9 TFLOPS dense instead, at 575W.
 - **32GB has a clear value ladder:** V100 32GB at {fy('v100_32gb_xianyu')} (rank #{int(by.loc['v100_32gb_xianyu','rank_balanced'])}, score {val('v100_32gb_xianyu','balanced','.1f')}; mixed SXM2/PCIe, 900 GB/s, no BF16) < MI50 32GB at {fy('mi50_32gb')} (rank #{int(by.loc['mi50_32gb','rank_balanced'])}, score {val('mi50_32gb','balanced','.1f')}; cheap capacity/bandwidth, only 26.5 TFLOPS vector FP16) < MI100 32GB at {fy('mi100_32gb')} (rank #{int(by.loc['mi100_32gb','rank_balanced'])}, score {val('mi100_32gb','balanced','.1f')}; 1.2 TB/s, 184.6 TFLOPS dense Matrix, ROCm only) < RTX 4080 SUPER 32GB mod at {fy('rtx_4080_super_32gb_mod')} (rank #{int(by.loc['rtx_4080_super_32gb_mod','rank_balanced'])}, score {val('rtx_4080_super_32gb_mod','balanced','.1f')}; modern CUDA 32GB, mod risk) < RTX PRO 4500 Blackwell 32GB at {fy('rtx_pro_4500_blackwell_32gb')} (rank #{int(by.loc['rtx_pro_4500_blackwell_32gb','rank_balanced'])}). RTX 5090 32GB ({fy('rtx_5090_32gb')}) and RTX PRO 6000 96GB ({fy('rtx_pro_6000_blackwell_96gb')}) are halo products, not value picks.
 - **48GB is dominated on value by the Radeon PRO W7900 48GB at {fy('radeon_pro_w7900_48gb')} (rank #{int(by.loc['radeon_pro_w7900_48gb','rank_balanced'])}, score {val('radeon_pro_w7900_48gb','balanced','.1f')})** — about **¥{val('radeon_pro_w7900_48gb','price_per_gb_cny','.0f')}/GB** with 864 GB/s and 123 TFLOPS dense Matrix, but no CUDA/FP8 and ROCm/Vulkan only. For CUDA 48GB, the tracked RTX 4090D 48GB mod at {fy('rtx_4090d_48gb_mod')} (rank #{int(by.loc['rtx_4090d_48gb_mod','rank_balanced'])}) is cheaper than RTX A6000 48GB ({fy('rtx_a6000_48gb')}, rank #{int(by.loc['rtx_a6000_48gb','rank_balanced'])}), L40S ({fy('l40s_48gb')}) and RTX 6000 Ada ({fy('rtx_6000_ada_48gb')}); the reference-only RTX 3090 48GB (~{fy('rtx_3090_48gb_mod')}) and RTX 4090 48GB (~{fy('rtx_4090_48gb_mod')}) would be cheaper still, but are not tracked Xianyu medians.
 - **64GB+ is a niche of its own.** MI210 64GB at {fy('mi210_64gb')} (rank #{int(by.loc['mi210_64gb','rank_balanced'])}, score {val('mi210_64gb','balanced','.1f')}) is the value route to 64GB (1.6 TB/s, 181 TFLOPS dense, ROCm, passive, n=3, quote 13 days old). CMP 170HX 64GB mod at {fy('cmp_170hx_64gb_mod')} (rank #{int(by.loc['cmp_170hx_64gb_mod','rank_balanced'])}) is the cheapest CUDA 64GB, but needs a Linux unlock and uses a PCIe 2.0 x4 link. A100 80GB at {fy('a100_80gb_pcie')} (rank #{int(by.loc['a100_80gb_pcie','rank_balanced'])}) and RTX PRO 6000 96GB at {fy('rtx_pro_6000_blackwell_96gb')} (rank #{int(by.loc['rtx_pro_6000_blackwell_96gb','rank_balanced'])}) are for capacity/brand-critical builds, not ¥/performance.
-- **Tesla P40 24GB at {fy('p40_24gb')} is the cheapest capacity, not a general LLM card.** It is ¥{val('p40_24gb','price_per_gb_cny','.0f')}/GB and {val('p40_24gb','gb_per_1000cny','.1f')} GB per ¥1,000, but FP16 is only 0.183 TFLOPS (1:64 rate), bandwidth is 346 GB/s and there are no tensor cores. Its balanced score is {val('p40_24gb','balanced','.1f')} (last, #{int(by.loc['p40_24gb','rank_balanced'])}); use quantized GGUF/llama.cpp kernels, not FP16 math.
+- **Tesla P40 24GB at {fy('p40_24gb')} is the cheapest capacity and a strong FP32-value card.** It is ¥{val('p40_24gb','price_per_gb_cny','.0f')}/GB and {val('p40_24gb','gb_per_1000cny','.1f')} GB per ¥1,000. Its FP16 rate is only 0.183 TFLOPS (1:64 rate), but the best-format rule uses its **FP32 11.76 TFLOPS**, giving {val('p40_24gb','compute_per_1000cny','.2f')} TFLOPS per ¥1,000 and a balanced score of {val('p40_24gb','balanced','.1f')} (#{int(by.loc['p40_24gb','rank_balanced'])}). Bandwidth is 346 GB/s and there are no tensor cores, so this is an FP32/quantized-capacity play rather than a modern FP16/BF16 tensor card.
 - **Snapshot warning.** These are **asking-price medians** from Xianyu listings, not completed sales; VRAMGlass requires at least 3 valid listings per product, counts one offer per seller and updates every 6 hours, but it does not disclose per-listing condition. Some medians rest on n=3 or 4. Two quotes are older than 10 days (RTX 5070 Ti, MI210). Modded/reference prices carry extra risk and are flagged throughout.
 
 ## 2. Modded and high-VRAM variants
@@ -286,7 +287,7 @@ The brief specifically called out the **modded RTX 2080 Ti 22GB**, **RTX 3090 48
 
 {top20_table}
 
-**How the balanced score works:** each ranked card gets a bandwidth-per-¥1,000 index and an FP16-dense-per-¥1,000 index, each scaled so the best card = 100. The balanced score is the geometric mean of the two indices. It rewards cards that are good at both decode (bandwidth) and prompt/batched compute (FP16 dense) per yuan. It deliberately says nothing about software support, cooling, adapters, modding risk, warranty, BF16/FP8 or power cost. The cheapest-per-GB card (P40) scores last because its FP16 rate is almost zero; the output is doing its job.
+**How the balanced score works:** each ranked card gets a bandwidth-per-¥1,000 index and a peak-dense-compute-per-¥1,000 index, each scaled so the best card = 100. The balanced score is the geometric mean of the two indices. It rewards cards that are good at both decode (bandwidth) and prompt/batched compute (highest of FP16/BF16/TF32/FP32) per yuan. It deliberately says nothing about software support, cooling, adapters, modding risk, warranty, BF16/FP8 or power cost. The P40 is scored on its FP32 11.76 TFLOPS (not its 0.183 TFLOPS FP16 rate), so its balanced score reflects its FP32 capability; its FP16 score would be much lower.
 
 ![Value leaders](charts/value_leaders.png)
 
@@ -308,16 +309,16 @@ Single-stream token generation is mostly memory-bound: every generated token rea
 
 `tokens/s (ceiling) ≈ memory bandwidth (GB/s) ÷ active model size in memory (GB)`
 
-For example, an 8B model at ~5GB in Q4 has a ceiling of roughly 180 tok/s at 900 GB/s (V100 16GB), 205 tok/s at 1,024 GB/s (MI50 32GB), 125 tok/s at 624 GB/s (RX 7800 XT), 123 tok/s at 616 GB/s (RTX 2080 Ti 22GB mod), 81 tok/s at 403 GB/s (Tesla T10) and 69 tok/s at 346 GB/s (P40). Real backends usually land at roughly 40–75% of this ceiling depending on model, quantization kernels, CPU, batch size and backend. This is why bandwidth and capacity matter more than a big FP16 number for single-user chat.
+For example, an 8B model at ~5GB in Q4 has a ceiling of roughly 180 tok/s at 900 GB/s (V100 16GB), 205 tok/s at 1,024 GB/s (MI50 32GB), 125 tok/s at 624 GB/s (RX 7800 XT), 123 tok/s at 616 GB/s (RTX 2080 Ti 22GB mod), 81 tok/s at 403 GB/s (Tesla T10) and 69 tok/s at 346 GB/s (P40). Real backends usually land at roughly 40–75% of this ceiling depending on model, quantization kernels, CPU, batch size and backend. This is why bandwidth and capacity matter more than a big peak TFLOPS number for single-user chat.
 
-### FP16 dense compute (TFLOPS)
-FP16 dense peak is the best simple proxy for **prompt processing (prefill), batched serving and compute-heavy workloads**, not single-stream decode. We use **dense** figures throughout: no 2:4 sparsity. Where NVIDIA distinguishes accumulate precision, we use the FP16-accumulate dense rate (Blackwell GeForce and RTX PRO cards). Where AMD publishes a sparse FP16 Matrix rate, we use the dense one (e.g., R9700 191 dense / 383 sparse; RDNA 4 RX 9070 XT 195 dense / 389 sparse; RDNA 3 W7800 90.4 dense; W7900 123 dense). MI50 and RX 6950 XT use packed vector FP16 (2:1), with no matrix cores and no sparsity. **MI100 is 184.6 TFLOPS dense FP16** (its 92.3 figure is the BF16 rate, not FP16); **CMP 170HX is 202 TFLOPS dense** at stock clocks (measured unlocked cards land around 160-193 TFLOPS); **V100 is 112 TFLOPS PCIe / 125 TFLOPS SXM2**; **RTX 5090 D is 296.9 TFLOPS dense** versus 419.2 for the RTX 5090; **RTX 2080 Ti is 107.6 TFLOPS dense** (Turing has no sparse FP16). Full per-card audit: [`FP16_AUDIT.md`](FP16_AUDIT.md).
+### Peak dense compute: best of FP16 / BF16 / TF32 / FP32 (TFLOPS)
+Peak dense compute is the best simple proxy for **prompt processing (prefill), batched serving and compute-heavy workloads**, not single-stream decode. For each GPU we compare the highest **dense** figure across **FP16, BF16, TF32 and FP32** and use that maximum (ties keep FP16); dense means no 2:4 sparsity. Where NVIDIA distinguishes accumulate precision, we use the FP16-accumulate dense rate (Blackwell GeForce and RTX PRO cards). Where AMD publishes a sparse FP16 Matrix rate, we use the dense one (e.g., R9700 191 dense / 383 sparse; RDNA 4 RX 9070 XT 195 dense / 389 sparse; RDNA 3 W7800 90.4 dense; W7900 123 dense). MI50 and RX 6950 XT use packed vector FP16 (2:1), with no matrix cores and no sparsity. **MI100 is 184.6 TFLOPS dense FP16** (its 92.3 figure is the BF16 rate, not FP16); **CMP 170HX is 202 TFLOPS dense** at stock clocks (measured unlocked cards land around 160-193 TFLOPS); **V100 is 112 TFLOPS PCIe / 125 TFLOPS SXM2**; **RTX 5090 D is 296.9 TFLOPS dense** versus 419.2 for the RTX 5090; **RTX 2080 Ti is 107.6 TFLOPS dense** (Turing has no sparse FP16). FP16 is the highest format for every card in this snapshot except the **Tesla P40**, whose FP16 rate is only 0.183 TFLOPS (1/64 of FP32) while its **FP32 rate is 11.76 TFLOPS** — so the P40 is scored on FP32. Full per-card audit: [`FP16_AUDIT.md`](FP16_AUDIT.md).
 
-- **P40's 0.183 TFLOPS** is not a typo: its FP16 rate is 1/64 of FP32. Use quantized kernels that avoid FP16 math if you buy it.
+- **P40 uses FP32, not FP16:** its headline FP16 rate is 0.183 TFLOPS (1/64), but its FP32 rate is 11.76 TFLOPS. The ratio table uses 11.76 TFLOPS (FP32); use quantized kernels that avoid FP16 math if you buy it.
 - **Turing/Volta** tensor cores give high FP16 but no BF16/FP8 and no FP16 sparsity; **Ampere and newer NVIDIA** add BF16 and 2:4 sparsity; Ada/Blackwell add FP8/FP4.
 - **Vendor peak TFLOPS is not a guarantee of real tokens/s**; CUDA versus ROCm support, flash-attention/kv-cache kernels, quantization and cooling can matter more than a 2x paper difference.
 
-![FP16 dense compute vs price](charts/fp16_vs_price.png)
+![Peak dense compute vs price](charts/fp16_vs_price.png)
 
 ### Software and integration caveats
 - **CUDA** is the safest path for vLLM, llama.cpp, ExLlama, TensorRT-LLM and most quantized kernels. AMD cards need ROCm/Linux or Vulkan; support for old gfx906 (MI50) is legacy/community in current ROCm, so verify before buying. RX 9070 XT / R9700 (RDNA 4) need a current ROCm stack.
@@ -356,9 +357,9 @@ The 21 excluded products plus 43 included tracked products account for all 64 VR
 
 **Inclusion rules.** NVIDIA or AMD add-in GPU; 16GB VRAM or more; Pascal or newer; product has a current VRAMGlass Xianyu median with n≥3 for the ranked table. Modded variants are included when the tracker lists them as a separate product and they meet the same rules; they are flagged `modded` and hatched in the charts. Low-volume reference mods with no tracked median are shown separately as hollow diamonds and not ranked. Intel Arc, Apple Mac, AMD Ryzen AI Max APU and NVIDIA DGX Spark products are outside the “AMD/NVIDIA add-in GPU” scope; sub-16GB cards are outside the VRAM threshold; H100 PCIe and RTX PRO 5500 Blackwell had no current tracker quote, and RTX 4090 48GB had no current tracker median (it appears only as a reference card).
 
-**FP16 dense.** Dense means no 2:4 sparsity. Where NVIDIA publishes dense and sparse pairs (Ampere/Ada/Blackwell Tensor Core, RTX PRO Blackwell), the dense figure is used; for Blackwell GeForce/RTX PRO cards the FP16-accumulate dense rate is used (RTX 5090 419.2, RTX 5080 225.1, RTX 5070 Ti 175.8, RTX 5060 Ti 94.8; RTX PRO 6000 500, PRO 5000 258, PRO 4500 210.9, PRO 4000 161.3, PRO 6000D 385.2; RTX 5090 D and D V2 296.9). For A4000/A4500/A5000/A6000, NVIDIA's headline “Tensor performance” figures are sparse and the dense values are 76.7/94.6/111.1/154.8; those cards are not in this China snapshot except A6000. For AMD, RDNA 4 (R9700 191, RX 9070 XT 195, RX 9060 XT 103) and RDNA 3 (RX 7800 XT 74.6, RX 7900 XT 103.2, RX 7900 XTX 122.8, W7800 90.4, W7900 123) are **FP16 Matrix dense** with sparse rates roughly double; RDNA 2 and Vega are packed vector FP16 (2:1); MI100 is 184.6 dense FP16 (not the 92.3 BF16 rate) and MI210 is 181 dense. CMP 170HX's 202 TFLOPS is the GA100 dense tensor ceiling (measured unlocked cards land lower); Tesla T10's 80 TFLOPS is the Turing dense tensor rate; V100 is 112 TFLOPS PCIe / 125 TFLOPS SXM2; RTX 2080 Ti is 107.6 TFLOPS dense; P40's 0.183 TFLOPS is the 1:64 FP16 rate. Full details and sources: [`FP16_AUDIT.md`](FP16_AUDIT.md).
+**Peak dense compute (best of FP16/BF16/TF32/FP32).** Dense means no 2:4 sparsity. Each card is scored on the highest dense value among FP16, BF16, TF32 and FP32 (ties keep FP16); the selected format, value and basis are in `data/processed/gpu_comparison.csv`. FP16 wins for every card in this snapshot except the **Tesla P40**, where **FP32 11.76 TFLOPS** is selected instead of its 0.183 TFLOPS FP16 rate (1/64 of FP32). Where NVIDIA publishes dense and sparse pairs (Ampere/Ada/Blackwell Tensor Core, RTX PRO Blackwell), the dense figure is used; for Blackwell GeForce/RTX PRO cards the FP16-accumulate dense rate is used (RTX 5090 419.2, RTX 5080 225.1, RTX 5070 Ti 175.8, RTX 5060 Ti 94.8; RTX PRO 6000 500, PRO 5000 258, PRO 4500 210.9, PRO 4000 161.3, PRO 6000D 385.2; RTX 5090 D and D V2 296.9). For A4000/A4500/A5000/A6000, NVIDIA's headline “Tensor performance” figures are sparse and the dense values are 76.7/94.6/111.1/154.8; those cards are not in this China snapshot except A6000. For AMD, RDNA 4 (R9700 191, RX 9070 XT 195, RX 9060 XT 103) and RDNA 3 (RX 7800 XT 74.6, RX 7900 XT 103.2, RX 7900 XTX 122.8, W7800 90.4, W7900 123) are **FP16 Matrix dense** with sparse rates roughly double; RDNA 2 and Vega are packed vector FP16 (2:1); MI100 is 184.6 dense FP16 (not the 92.3 BF16 rate) and MI210 is 181 dense. CMP 170HX's 202 TFLOPS is the GA100 dense tensor ceiling (measured unlocked cards land lower); Tesla T10's 80 TFLOPS is the Turing dense tensor rate; V100 is 112 TFLOPS PCIe / 125 TFLOPS SXM2; RTX 2080 Ti is 107.6 TFLOPS dense; P40's selected value is FP32 11.76 TFLOPS (FP16 0.183, 1:64). Full details and sources: [`FP16_AUDIT.md`](FP16_AUDIT.md).
 
-**Balanced score.** Each ranked card gets a bandwidth-per-¥1,000 index and an FP16-dense-per-¥1,000 index, each scaled so the best card = 100; the balanced score is their geometric mean. It is a heuristic for decode + compute value per yuan, not a measured tokens/s benchmark. Real LLM throughput depends on model, quantization, context length, batch size, backend/ROCm support, driver and cooling.
+**Balanced score.** Each ranked card gets a bandwidth-per-¥1,000 index and a peak-dense-compute-per-¥1,000 index, each scaled so the best card = 100; the balanced score is their geometric mean. It is a heuristic for decode + compute value per yuan, not a measured tokens/s benchmark. Real LLM throughput depends on model, quantization, context length, batch size, backend/ROCm support, driver and cooling.
 
 **Limitations.**
 - Asking prices, not sold prices; seller willingness to negotiate, bundle discounts and actual transaction prices may differ.
@@ -368,7 +369,7 @@ The 21 excluded products plus 43 included tracked products account for all 64 VR
 - V100 16GB and 32GB are aggregated across SXM2/PCIe form factors; the mixed medians understate or overstate the cost of a specific form factor depending on the listing mix. CMP 170HX prices include cards that require a manual unlock; the cost of a compatible Linux host and time is not included.
 - Modded cards have no manufacturer warranty, and their long-term reliability is not captured by the asking price. Reference-only prices (RTX 3090 48GB, RTX 4090 48GB) come from press/community or supplier aggregators and are not verified Xianyu medians; treat them as order-of-magnitude leads.
 - Coverage is limited to products tracked by VRAMGlass at this snapshot. H100 PCIe, RTX PRO 5500 Blackwell, A40, A30, L4, T4, A4000/A4500, V100S, Radeon VII, RX 6800/6800 XT/6900 XT, Radeon Pro VII and RX 9070 (non-XT) do not have a current quote in this source; they may be available on Xianyu through other searches.
-- “FP16 dense” is a paper peak, not measured tokens/s. Real performance depends on the model, quantization, context, batch, backend/driver and cooling.
+- “Peak dense compute” is the best paper peak among FP16/BF16/TF32/FP32, not measured tokens/s. The P40’s selected value is FP32 (11.76 TFLOPS); its FP16 rate is only 0.183 TFLOPS. Real performance depends on the model, quantization, context, batch, backend/driver and cooling.
 
 **Reproduce / refresh.** Replace `data/processed/price_summary_by_sku.csv` with a fresh aggregate snapshot (one row per SKU with median, range, n and date), update `config/gpu_specs_china.json` if new SKUs are added, then run `python3 src/build_analysis.py` and re-execute the notebook. The notebook is the interactive companion and includes the combined 3D value plot; this report is the written analysis.
 
@@ -379,7 +380,7 @@ The 21 excluded products plus 43 included tracked products account for all 64 VR
 | `gpu_comparison.ipynb` | Interactive notebook with all eight Plotly charts and concise hover |
 | `gpu_comparison_interactive.html` | Self-contained offline HTML of all eight charts (Plotly.js inlined) |
 | `REPORT.md` | This written analysis, tables, methodology and caveats |
-| `FP16_AUDIT.md` | Per-card FP16 dense-vs-sparse audit and sources for this China snapshot |
+| `FP16_AUDIT.md` | Per-card peak dense compute audit (FP16/BF16/TF32/FP32) and sources, including the P40 FP32 selection |
 | `data/processed/gpu_comparison.xlsx` / `.csv` | Formatted workbook and comparison table (aggregate only) |
 | `data/processed/price_summary_by_sku.csv` | Aggregate Xianyu medians, ranges, n and quote dates |
 | `data/processed/sample_summary.json` | Aggregate counts, FX, snapshot metadata (no listing-level records) |

@@ -24,6 +24,6 @@
     119525.0
   ],
   "main_median_price_gbp": 1591.94,
-  "balanced_method": "geometric mean of bandwidth-per-CNY1000 index and FP16-dense-per-CNY1000 index, each scaled to best=100; ranked cards only",
-  "value_ratio_units": "GB/s per CNY 1,000; FP16 dense TFLOPS per CNY 1,000; GB VRAM per CNY 1,000"
+  "balanced_method": "geometric mean of bandwidth-per-CNY1000 index and peak-dense-compute-per-CNY1000 index (best of FP16/BF16/TF32/FP32), each scaled to best=100; ranked cards only",
+  "value_ratio_units": "GB/s per CNY 1,000; peak dense compute TFLOPS per CNY 1,000 (best of FP16/BF16/TF32/FP32); GB VRAM per CNY 1,000"
 }
