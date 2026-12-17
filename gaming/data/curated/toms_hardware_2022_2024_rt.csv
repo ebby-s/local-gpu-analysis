@@ -1,0 +1,53 @@
+gpu_name,rt_1080p_medium_pct,rt_1080p_medium_fps,rt_1080p_pct,rt_1080p_fps,rt_1440p_pct,rt_1440p_fps,rt_4k_pct,rt_4k_fps,source_url,source_table,source_updated,accessed
+GeForce RTX 4090,100.0,165.9,100.0,136.3,100.0,103.9,100.0,55.9,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4080 Super,86.8,144.0,85.3,116.3,75.6,78.6,70.5,39.4,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4080,85.4,141.6,83.4,113.6,73.1,76.0,67.7,37.8,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4070 Ti Super,77.3,128.2,73.5,100.3,63.5,66.0,58.4,32.6,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3090 Ti,71.9,119.3,68.4,93.2,59.6,62.0,56.9,31.8,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4070 Ti,71.5,118.6,67.1,91.6,56.9,59.1,52.3,29.2,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4070 Super,68.1,113.0,62.7,85.6,52.4,54.5,47.8,26.7,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3090,67.7,112.4,63.5,86.6,55.1,57.2,51.8,28.9,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3080 Ti,66.5,110.4,62.2,84.8,53.2,55.3,48.6,27.1,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 7900 XTX,66.1,109.6,61.7,84.1,53.2,55.3,48.6,27.2,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3080 12GB,64.9,107.6,59.9,81.7,50.8,52.8,46.3,25.8,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4070,61.2,101.4,54.2,73.9,45.1,46.9,40.7,22.7,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 7900 XT,60.4,100.3,55.3,75.3,46.7,48.5,41.6,23.3,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3080,60.2,99.8,54.5,74.3,46.1,47.9,41.8,23.3,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 7900 GRE,52.9,87.7,46.8,63.7,39.6,41.2,35.7,19.9,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3070 Ti,50.6,84.0,43.0,58.6,35.7,37.1,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6950 XT,48.3,80.1,41.4,56.4,34.3,35.7,31.0,17.3,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3070,47.2,78.2,39.9,54.4,32.8,34.1,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 7800 XT,46.7,77.5,41.9,57.1,34.9,36.3,31.0,17.3,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6900 XT,45.4,75.4,38.3,52.3,32.1,33.3,28.8,16.1,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4060 Ti,45.2,75.1,38.7,52.8,32.3,33.5,24.8,13.9,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4060 Ti 16GB,45.2,75.0,38.8,53.0,32.7,34.0,29.5,16.5,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Titan RTX,44.8,74.4,39.1,53.3,33.7,35.0,31.2,17.4,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 2080 Ti,42.7,70.9,37.2,50.7,31.6,32.9,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6800 XT,42.2,70.0,35.6,48.5,29.9,31.1,26.8,15.0,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3060 Ti,41.9,69.5,35.0,47.7,28.8,30.0,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 7700 XT,41.3,68.4,36.5,49.7,30.6,31.8,27.2,15.2,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6800,36.3,60.1,30.2,41.2,25.4,26.3,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 2080 Super,35.8,59.4,30.8,42.0,26.1,27.1,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 4060,35.4,58.8,30.6,41.7,24.9,25.8,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 2080,34.4,57.1,29.1,39.7,24.6,25.5,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Intel Arc A770 8GB,32.7,54.2,28.4,38.7,24.0,24.9,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Intel Arc A770 16GB,32.6,54.1,28.3,38.6,25.3,26.2,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3060,31.7,52.5,25.7,35.1,21.1,22.0,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 2070 Super,31.6,52.4,26.8,36.6,22.3,23.1,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Intel Arc A750,30.7,51.0,26.8,36.6,22.6,23.5,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6750 XT,30.0,49.8,25.3,34.5,20.7,21.5,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6700 XT,28.1,46.6,23.7,32.3,19.1,19.9,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 2070,27.9,46.3,23.5,32.1,19.7,20.4,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Intel Arc A580,27.5,45.6,24.0,32.7,20.3,21.1,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 2060 Super,26.8,44.5,22.4,30.5,18.5,19.3,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 7600 XT,26.6,44.2,22.6,30.8,18.3,19.0,16.0,8.9,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6700 10GB,25.9,42.9,21.4,29.2,16.8,17.5,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 2060,23.2,38.4,18.6,25.4,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 7600,23.1,38.3,18.9,25.7,14.7,15.2,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6650 XT,22.7,37.6,18.8,25.6,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+GeForce RTX 3050,22.3,36.9,18.0,24.6,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6600 XT,22.1,36.7,18.2,24.8,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6600,18.6,30.8,15.2,20.7,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Intel Arc A380,11.0,18.3,,,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6500 XT,5.9,9.9,,,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17
+Radeon RX 6400,5.0,8.3,,,,,,,"https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",Ray tracing rankings (2022-2024 test suite),2026-11-18,2026-12-17

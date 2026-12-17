@@ -1,0 +1,744 @@
+{
+  "price_snapshot": "2026-12-15 to 2026-12-17",
+  "price_snapshot_note": "Consumer-card eBay UK used Buy-It-Now listings delivered to London (SW1A 1AA), GBP. Retained consumer cards from the 15 Dec 2026 parent snapshot; additional consumer cards scraped on 17 Dec 2026 with the same eBay UK search and cleaning method.",
+  "benchmark_sources": {
+    "toms_2026": {
+      "title": "Tom's Hardware GPU Benchmarks Hierarchy 2026",
+      "url": "https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388.html",
+      "updated": "2026-11-18",
+      "accessed": "2026-12-17",
+      "files": [
+        "data/curated/toms_hardware_2026_raster.csv",
+        "data/curated/toms_hardware_2026_rt.csv"
+      ]
+    },
+    "toms_2022_2024": {
+      "title": "Tom's Hardware GPU Benchmarks Hierarchy 2022-2024",
+      "url": "https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",
+      "updated": "2026-11-18",
+      "accessed": "2026-12-17",
+      "files": [
+        "data/curated/toms_hardware_2022_2024_raster.csv",
+        "data/curated/toms_hardware_2022_2024_rt.csv"
+      ]
+    }
+  },
+  "scoring": {
+    "index_base": "GeForce RTX 5090 = 100 (raster, ray tracing, competitive); indices are relative performance, not FPS.",
+    "scenarios": {
+      "1080p": "Raster, 1080p Ultra (Tom's 2026 suite); legacy-only cards bridged to 2026 scale.",
+      "1440p": "Raster, 1440p Ultra (Tom's 2026 suite); legacy-only cards bridged to 2026 scale.",
+      "4k": "Raster, 4K Ultra (Tom's 2026 suite); legacy-only cards bridged to 2026 scale.",
+      "rt_1440p": "Ray tracing, 1440p Ultra (Tom's 2026 suite); legacy-only RT-capable cards bridged to 2026 scale.",
+      "competitive_1080p": "CPU-limited competitive/high-FPS proxy: Tom's 1080p Medium hierarchy, normalized to RTX 5090 = 100. For cards tested only in the 2026 suite, predicted from their 1080p Ultra index using the legacy 1080p Medium-vs-Ultra relationship."
+    },
+    "value_metric": "Performance index points per \u00a3100 delivered price = index / median_delivered_gbp * 100. Higher is better.",
+    "balanced": "Geometric mean of the normalized per-\u00a3 value indices for 1080p, 1440p, 4K and competitive 1080p (best card = 100).",
+    "balanced_rt": "Geometric mean of the normalized per-\u00a3 value indices for 1440p raster and 1440p ray tracing, among RT-capable ranked cards (best card = 100)."
+  },
+  "scope_note": "Consumer desktop gaming cards only. Server/workstation products (Tesla, Quadro, RTX A-series, RTX 2000/6000 Ada, Radeon Pro/Instinct MI-series, A30/A40/A100, L4/L40S, CMP 100HX) are excluded. Included cards are faster than a GTX 1070 according to Tom's Hardware hierarchy (GTX 1660 Super/Ti and RTX 3050 are included as marginal cases).",
+  "sku_benchmarks": {
+    "rx_6900_xt_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6900 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4060_ti_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4060 Ti 16GB",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3090_ti_24gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3090 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4090_48gb_modded": {
+      "status": "scored",
+      "mode": "proxy",
+      "target_gpu": "GeForce RTX 4090",
+      "proxy_of": "rtx_4090_24gb",
+      "evidence": "Proxy estimate \u2014 GeForce RTX 4090",
+      "practical": "Low sample (n=1) \u2014 active blower, display outputs",
+      "rt_supported": true,
+      "notes": "Low sample (n=1); third-party 48GB modification of RTX 4090; active blower, display outputs. Gaming estimate uses RTX 4090; no warranty and BIOS/resale risk."
+    },
+    "rtx_5080_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5080",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_6950_xt_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6950 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_9070_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 9070",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_5090_32gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5090",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_9060_xt_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 9060 XT 16GB",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4090_24gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4090",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "radeon_vii_16gb": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon VII",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Legacy Vega 20 card; no hardware ray tracing."
+    },
+    "rtx_4080_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4080",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3090_24gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3090",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_7800_xt_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 7800 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_5060_ti_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5060 Ti 16GB",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4070_ti_super_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4070 Ti Super",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_7900_xtx_24gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 7900 XTX",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_6800_16gb": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon RX 6800",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale using overlapping cards."
+    },
+    "rx_6800_xt_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6800 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_9070_xt_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 9070 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "titan_rtx_24gb": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Titan RTX",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale using overlapping cards."
+    },
+    "rtx_4080_super_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4080 Super",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_5070_ti_16gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5070 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_7900_xt_20gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 7900 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3050": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3050",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3060_12gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3060 12GB",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3060_ti": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3060 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3070": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3070",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3070_ti": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3070 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_3080": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3080",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Benchmark row is the RTX 3080 10GB; listings pool 10GB and 12GB variants (12GB is slightly faster)."
+    },
+    "rtx_3080_ti": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 3080 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4060": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4060",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4060_ti_8gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4060 Ti 8GB",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4070": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4070",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4070_super": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4070 Super",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_4070_ti": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 4070 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_5050": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5050",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_5060": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5060",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_5060_ti_8gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5060 Ti 8GB",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rtx_5070": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "GeForce RTX 5070",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_6600": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6600",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_6600_xt": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6600 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_6650_xt": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6650 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_6700_xt": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6700 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_6750_xt": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 6750 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_7600": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 7600",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_7600_xt": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 7600 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_7700_xt": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 7700 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_9060_xt_8gb": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 9060 XT 8GB",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct Tom's Hardware 2026 raster and ray-tracing benchmark rows (RTX 5090 = 100)."
+    },
+    "rx_9070_gre": {
+      "status": "scored",
+      "mode": "measured_current",
+      "target_gpu": "Radeon RX 9070 GRE",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2026 suite",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Low-sample 12GB RDNA 4 model; n=1 in this snapshot."
+    },
+    "gtx_1070_ti": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce GTX 1070 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Pascal consumer card; no hardware ray tracing. Legacy raster row bridged to 2026 scale."
+    },
+    "gtx_1660_super": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce GTX 1660 Super",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Turing GTX 16-series card without RT cores; legacy raster row bridged to 2026 scale."
+    },
+    "gtx_1660_ti": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce GTX 1660 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Turing GTX 16-series card without RT cores; legacy raster row bridged to 2026 scale."
+    },
+    "gtx_1080": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce GTX 1080",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Pascal consumer card; no hardware ray tracing."
+    },
+    "gtx_1080_ti": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce GTX 1080 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Pascal consumer card; no hardware ray tracing."
+    },
+    "rtx_2060": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce RTX 2060",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Benchmark row is RTX 2060 6GB; listings pool 6GB and 12GB variants (12GB is slightly faster)."
+    },
+    "rtx_2060_super": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce RTX 2060 Super",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale."
+    },
+    "rtx_2070": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce RTX 2070",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale."
+    },
+    "rtx_2070_super": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce RTX 2070 Super",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale."
+    },
+    "rtx_2080": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce RTX 2080",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale."
+    },
+    "rtx_2080_super": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce RTX 2080 Super",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale."
+    },
+    "rtx_2080_ti": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "GeForce RTX 2080 Ti",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Direct legacy benchmark row, bridged to the 2026 suite scale."
+    },
+    "rx_vega_56": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon RX Vega 56",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Vega consumer card; no hardware ray tracing."
+    },
+    "rx_vega_64": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon RX Vega 64",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Vega consumer card; no hardware ray tracing."
+    },
+    "rx_5600_xt": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon RX 5600 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "RDNA 1 consumer card; no hardware ray tracing."
+    },
+    "rx_5700": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon RX 5700",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "RDNA 1 consumer card; no hardware ray tracing."
+    },
+    "rx_5700_xt": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon RX 5700 XT",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "RDNA 1 consumer card; no hardware ray tracing."
+    },
+    "rx_7900_gre": {
+      "status": "scored",
+      "mode": "measured_legacy",
+      "target_gpu": "Radeon RX 7900 GRE",
+      "proxy_of": null,
+      "evidence": "Measured \u2014 Tom's 2022\u201324 suite (bridged)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": true,
+      "notes": "Low-sample 16GB RDNA 3 model; n=1 in this snapshot. Legacy RT/raster rows bridged to 2026 scale."
+    },
+    "titan_xp_12gb": {
+      "status": "scored",
+      "mode": "proxy",
+      "target_gpu": "GeForce GTX 1080 Ti",
+      "proxy_of": "gtx_1080_ti",
+      "scale": 1.057,
+      "evidence": "Proxy estimate \u2014 GTX 1080 Ti \u00d7 1.06 (Titan Xp)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Titan Xp is GP102 (3840 cores, 12GB GDDR5X), about 6% faster than GTX 1080 Ti in Tom's legacy score; proxy estimate from the bridged GTX 1080 Ti row. No hardware ray tracing."
+    },
+    "titan_x_pascal_12gb": {
+      "status": "scored",
+      "mode": "proxy",
+      "target_gpu": "GeForce GTX 1080 Ti",
+      "proxy_of": "gtx_1080_ti",
+      "scale": 0.97,
+      "evidence": "Proxy estimate \u2014 GTX 1080 Ti \u00d7 0.97 (Titan X Pascal)",
+      "practical": "Desktop-ready (active cooling, display outputs)",
+      "rt_supported": false,
+      "notes": "Titan X Pascal is GP102 (3584 cores, 12GB GDDR5X), close to GTX 1080 Ti with slightly lower clocks; low-sample (n=2) proxy estimate. No hardware ray tracing."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "snapshot_date": "2026-12-17",
+  "snapshot_window": "15-17 December 2026",
+  "scope": "Consumer desktop gaming cards faster than GTX 1070; server/workstation cards excluded.",
+  "targeted_queries": 70,
+  "matched_cards_reviewed": 1636,
+  "excluded": 173,
+  "clean_listings": 1463,
+  "duplicate_offers_removed": 12,
+  "unique_offers": 1451,
+  "ranked_gpus": 66,
+  "low_sample_gpus": 4,
+  "spec_rows": 70,
+  "min_offers_for_ranking": 3
+}

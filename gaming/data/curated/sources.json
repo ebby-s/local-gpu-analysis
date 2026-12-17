@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "id": "toms_2026",
+      "title": "Tom's Hardware GPU Benchmarks Hierarchy 2026",
+      "url": "https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388.html",
+      "updated": "2026-11-18",
+      "accessed": "2026-12-17",
+      "notes": "Page 1: raster and ray tracing rankings for the 2026 test suite. Percentages are relative to GeForce RTX 5090 = 100%; FPS values are in parentheses on the source page."
+    },
+    {
+      "id": "toms_2022_2024",
+      "title": "Tom's Hardware GPU Benchmarks Hierarchy 2022-2024",
+      "url": "https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",
+      "updated": "2026-11-18",
+      "accessed": "2026-12-17",
+      "notes": "Page 2: raster and ray tracing rankings for the older test suite. Percentages are relative to GeForce RTX 4090 = 100%; 1080p Medium is included as a CPU-limited competitive proxy."
+    }
+  ],
+  "extraction": "Tables were parsed from the public article HTML; missing cells (Row X - Cell Y placeholders) are blank. Only aggregate GPU-level benchmark rows are included."
+}

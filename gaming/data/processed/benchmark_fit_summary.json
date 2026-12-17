@@ -1,0 +1,126 @@
+{
+  "price_snapshot": "2026-12-15 to 2026-12-17",
+  "price_snapshot_note": "Consumer-card eBay UK used Buy-It-Now listings delivered to London (SW1A 1AA), GBP. Retained consumer cards from the 15 Dec 2026 parent snapshot; additional consumer cards scraped on 17 Dec 2026 with the same eBay UK search and cleaning method.",
+  "scope_note": "Consumer desktop gaming cards only. Server/workstation products (Tesla, Quadro, RTX A-series, RTX 2000/6000 Ada, Radeon Pro/Instinct MI-series, A30/A40/A100, L4/L40S, CMP 100HX) are excluded. Included cards are faster than a GTX 1070 according to Tom's Hardware hierarchy (GTX 1660 Super/Ti and RTX 3050 are included as marginal cases).",
+  "benchmark_sources": {
+    "toms_2026": {
+      "title": "Tom's Hardware GPU Benchmarks Hierarchy 2026",
+      "url": "https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388.html",
+      "updated": "2026-11-18",
+      "accessed": "2026-12-17",
+      "files": [
+        "data/curated/toms_hardware_2026_raster.csv",
+        "data/curated/toms_hardware_2026_rt.csv"
+      ]
+    },
+    "toms_2022_2024": {
+      "title": "Tom's Hardware GPU Benchmarks Hierarchy 2022-2024",
+      "url": "https://www.tomshardware.com/uk/reviews/gpu-hierarchy,4388-2.html",
+      "updated": "2026-11-18",
+      "accessed": "2026-12-17",
+      "files": [
+        "data/curated/toms_hardware_2022_2024_raster.csv",
+        "data/curated/toms_hardware_2022_2024_rt.csv"
+      ]
+    }
+  },
+  "raster_legacy_to_2026": {
+    "1080p": {
+      "coeff": [
+        0.008579199909976437,
+        -0.258330784695493,
+        22.933584990794504
+      ],
+      "n": 31,
+      "mae": 2.1876808263290104,
+      "max_abs_error": 12.011722248378504
+    },
+    "1440p": {
+      "coeff": [
+        0.004170794706971049,
+        0.36337779827704714,
+        4.400845289814883
+      ],
+      "n": 31,
+      "mae": 1.4592403234193818,
+      "max_abs_error": 4.525571248911936
+    },
+    "4k": {
+      "coeff": [
+        -0.00010365374332613574,
+        0.8742982648969044,
+        -6.603826649388591
+      ],
+      "n": 26,
+      "mae": 1.2637669505368938,
+      "max_abs_error": 6.174168539079947
+    }
+  },
+  "rt_legacy_to_2026": {
+    "1080p": {
+      "coeff": [
+        -0.0003318164856715818,
+        0.9478264641000755,
+        -2.57768314339214
+      ],
+      "n": 31,
+      "mae": 2.4067520555813613,
+      "max_abs_error": 7.293281233495961
+    },
+    "1440p": {
+      "coeff": [
+        -0.00041193417036084596,
+        0.9427780952028643,
+        -1.5025192564272574
+      ],
+      "n": 27,
+      "mae": 2.5742422379024656,
+      "max_abs_error": 6.684104314232215
+    },
+    "4k": {
+      "coeff": [
+        0.0012394064537442377,
+        0.7154723736393381,
+        -0.11209292320243362
+      ],
+      "n": 20,
+      "mae": 3.4419690175025948,
+      "max_abs_error": 10.460192827161983
+    }
+  },
+  "legacy_imputation": {
+    "raster_4k_from_1440p": {
+      "coeff": [
+        0.00818547451785445,
+        -0.03245471221810901,
+        16.516530027232786
+      ],
+      "n": 42,
+      "mae": 1.8168493790119722,
+      "max_abs_error": 4.874196016033622
+    },
+    "rt_1440p_from_1080p": {
+      "coeff": [
+        0.0034365403426832833,
+        0.5677471244502363,
+        4.659348287780646
+      ],
+      "n": 44,
+      "mae": 0.8034295092377831,
+      "max_abs_error": 4.200535840362889
+    }
+  },
+  "competitive_1080p_model": {
+    "medium_vs_ultra_coeff": [
+      -0.006410006859684816,
+      1.6466786820403518,
+      -0.9814597870345342
+    ],
+    "n": 82,
+    "mae": 1.6695401206106852,
+    "max_abs_error": 5.826825266095234,
+    "x5090_legacy_equiv_1080p_ultra": 111.02235729238738,
+    "predicted_5090_medium_pct_on_4090_scale": 102.82717656573799
+  },
+  "notes": "Quadratic fits on cards present in both Tom's Hardware tables; legacy missing 4K raster / RT 1440p cells imputed from lower-resolution legacy rows. Index base: RTX 5090 = 100."
+}
