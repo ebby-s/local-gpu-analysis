@@ -1,0 +1,25 @@
+{
+ "slug": "quadro-rtx-6000",
+ "total_matching": 1,
+ "fetched": 1,
+ "reports": [
+  {
+   "url": "https://llamaperf.com/report/3f676848-fa0f-4f0d-b8ae-fef419d6ab76",
+   "hardware": "NVIDIA Quadro RTX 6000",
+   "hardware_slug": "quadro-rtx-6000",
+   "gpu_count": 2,
+   "model": "Qwen3.8 Flash-Next",
+   "model_family_slug": "qwen3-8",
+   "parameters_b": 125,
+   "active_parameters_b": 6,
+   "quant": "IQ3_S",
+   "engine": "Strata",
+   "engine_slug": "strata",
+   "context_length": 262144,
+   "generation_tokens_per_second": 84.4,
+   "prompt_tokens_per_second": null,
+   "run_kind": "speculative",
+   "reported_on": "2026-11-28"
+  }
+ ]
+}

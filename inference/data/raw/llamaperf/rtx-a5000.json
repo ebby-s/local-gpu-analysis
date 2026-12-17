@@ -1,0 +1,25 @@
+{
+ "slug": "rtx-a5000",
+ "total_matching": 1,
+ "fetched": 1,
+ "reports": [
+  {
+   "url": "https://llamaperf.com/report/ef9306e8-c30b-41ec-a2d8-0ef8a1a403cd",
+   "hardware": "NVIDIA RTX A5000",
+   "hardware_slug": "rtx-a5000",
+   "gpu_count": 1,
+   "model": "Qwen4 35B-A3B",
+   "model_family_slug": "qwen4",
+   "parameters_b": 35,
+   "active_parameters_b": 3,
+   "quant": "UD-IQ4_XS",
+   "engine": "TensorSharp",
+   "engine_slug": "tensorsharp",
+   "context_length": 512,
+   "generation_tokens_per_second": 104.2,
+   "prompt_tokens_per_second": null,
+   "run_kind": "plain",
+   "reported_on": "2026-12-04"
+  }
+ ]
+}

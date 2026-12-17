@@ -8,8 +8,8 @@ This repository is the public, aggregate-only analysis. It contains **no seller 
 
 ## Start here
 
-- **[gpu_comparison.ipynb](gpu_comparison.ipynb)** — interactive Plotly notebook: VRAM capacity, bandwidth and peak dense compute (best of FP16/BF16/TF32/FP32) vs asking price; derived value metrics vs price; and a combined 3D value plot (VRAM per ¥1,000 × GB/s per ¥1,000 × TFLOPS per ¥1,000). Hover for concise specs and value ratios, zoom, toggle legend entries and rotate the 3D chart.
-- **[gpu_comparison_interactive.html](gpu_comparison_interactive.html)** — self-contained offline HTML of all eight interactive charts (Plotly.js inlined), including the 3D value plot.
+- **[gpu_comparison.ipynb](gpu_comparison.ipynb)** — interactive Plotly notebook: VRAM capacity, bandwidth and peak dense compute (best of FP16/BF16/TF32/FP32) vs asking price; derived value metrics vs price; a combined 3D value plot (VRAM per ¥1,000 × GB/s per ¥1,000 × TFLOPS per ¥1,000), and a 2D predicted single-user LLM prefill plot (VRAM per ¥1,000 × predicted prefill tok/s from the old-GPU inference study). Hover for details, zoom, toggle legend entries and rotate the 3D chart.
+- **[gpu_comparison_interactive.html](gpu_comparison_interactive.html)** — self-contained offline HTML of all nine interactive charts (Plotly.js inlined), including the 3D value plot and the predicted-prefill 2D chart.
 - **[REPORT.md](REPORT.md)** — full written analysis: key findings, modded/high-VRAM card section, practical picks, full 43-card table, reference-only mods, excluded products, methodology and caveats.
 - **[FP16_AUDIT.md](FP16_AUDIT.md)** — per-card peak dense compute audit (FP16/BF16/TF32/FP32) and sources. Confirms MI50 32GB is 26.5 TFLOPS dense packed-vector FP16; MI100 is 184.6 TFLOPS dense FP16 (92.3 is BF16); CMP 170HX is 202 TFLOPS dense (measured unlocked cards lower); RTX 5090 D is 296.9 TFLOPS dense; **Tesla P40 uses FP32 11.76 TFLOPS**, not its 0.183 TFLOPS FP16 rate.
 - **[data/processed/gpu_comparison.xlsx](data/processed/gpu_comparison.xlsx)** — formatted workbook (Main comparison, Reference mods, Sample summary, Excluded products).
@@ -60,8 +60,8 @@ jupyter nbconvert --to notebook --execute --inplace gpu_comparison.ipynb  # refr
 
 | Path | What it is |
 |---|---|
-| `gpu_comparison.ipynb` | Executed interactive Plotly notebook (8 charts including the 3D value plot) |
-| `gpu_comparison_interactive.html` | Offline self-contained HTML of the 8 interactive charts |
+| `gpu_comparison.ipynb` | Executed interactive Plotly notebook (9 charts including the 3D value plot and the predicted-prefill 2D chart) |
+| `gpu_comparison_interactive.html` | Offline self-contained HTML of the 9 interactive charts |
 | `REPORT.md` | Main report |
 | `FP16_AUDIT.md` | Per-card peak dense compute audit (FP16/BF16/TF32/FP32) and sources |
 | `charts/` | PNG charts referenced by the report |

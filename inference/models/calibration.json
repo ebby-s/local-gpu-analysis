@@ -1,0 +1,70 @@
+{
+  "prefill": {
+    "deepseek-v4.1-flash": {
+      "anchor_source": "Volta 12X AmPLIfy public measurements",
+      "anchor_url": "https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4",
+      "anchor_quant": "NVFP4",
+      "applies_to_quant": "all quants of this model",
+      "anchor_gpu": "v100_32gb_sxm2",
+      "anchor_stages": 12,
+      "factor": 4.598170960980304,
+      "factor_rule": "min(observed_eta / base_model_eta) over anchor rows (conservative)",
+      "base_model_eta_median": 0.11355672664392419,
+      "observed_eta_median": 0.7360138680811505,
+      "observed_eta_min": 0.531653124213994,
+      "observed_eta_max": 0.7686506876878971,
+      "eta_cap": 0.807083222072292,
+      "rows": [
+        {
+          "prompt_tokens": 1024,
+          "ideal_prefill_tps": 2270.508312696191,
+          "observed_prefill_tps": 1567.0,
+          "observed_eta": 0.6901538264527266,
+          "base_model_eta": 0.13327810944834792,
+          "ratio": 5.178298441577133
+        },
+        {
+          "prompt_tokens": 8192,
+          "ideal_prefill_tps": 6144.984109385221,
+          "observed_prefill_tps": 3267.0,
+          "observed_eta": 0.531653124213994,
+          "base_model_eta": 0.11562273972097997,
+          "ratio": 4.598170960980304
+        },
+        {
+          "prompt_tokens": 32768,
+          "ideal_prefill_tps": 6115.581261996589,
+          "observed_prefill_tps": 4478.0,
+          "observed_eta": 0.732228026766182,
+          "base_model_eta": 0.10998652639024627,
+          "ratio": 6.65743387665634
+        },
+        {
+          "prompt_tokens": 65536,
+          "ideal_prefill_tps": 6110.708121693855,
+          "observed_prefill_tps": 4697.0,
+          "observed_eta": 0.7686506876878971,
+          "base_model_eta": 0.12078306420416889,
+          "ratio": 6.363894580357623
+        },
+        {
+          "prompt_tokens": 131072,
+          "ideal_prefill_tps": 6108.274462717773,
+          "observed_prefill_tps": 4670.0,
+          "observed_eta": 0.7645366999311558,
+          "base_model_eta": 0.1114907135668684,
+          "ratio": 6.857402517857349
+        },
+        {
+          "prompt_tokens": 262144,
+          "ideal_prefill_tps": 6107.058360009273,
+          "observed_prefill_tps": 4518.0,
+          "observed_eta": 0.739799709396119,
+          "base_model_eta": 0.08583694370760905,
+          "ratio": 8.618663217042513
+        }
+      ],
+      "note": "Corrects only the model's large-model prefill extrapolation. GPU/engine effects still come from the fitted efficiency model. Anchor uses tuned 1Cat-vLLM PP3xTP4 with NVFP4 experts and GGUF non-experts; decode there uses DSpark and is not used for calibration."
+    }
+  }
+}

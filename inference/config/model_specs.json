@@ -1,0 +1,863 @@
+[
+  {
+    "key": "deepseek-v4.1-flash",
+    "name": "DeepSeek-V4.1-Flash",
+    "aliases": [
+      "deepseek-v4.1-flash",
+      "deepseek-4.1-flash",
+      "dsv4.1flash",
+      "deepseek-v4.1-flash-1017"
+    ],
+    "total_params_b": 748.0,
+    "active_params_decode_b": 16.0,
+    "active_params_prefill_b": 8.0,
+    "layers": 40,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 40,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 64,
+      "full_head_dim": 512,
+      "kv_bytes_per_token_bf16": 890,
+      "kv_read_cap_tokens": 640,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 5200000
+    },
+    "moe": true,
+    "notes": "40-layer CED/CSA2 MoE with shared global KV (4 source layers), top-512 sparse attention, 128-token sliding window and FP4 main KV. Values are an effective BF16-equivalent reading approximation.",
+    "source": "arXiv:2609.19969; HF config deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  {
+    "key": "glm-5.3-flash",
+    "name": "GLM-5.3-Flash",
+    "aliases": [
+      "glm-5.3-flash",
+      "glm53flash",
+      "glm-5.3",
+      "glm53"
+    ],
+    "total_params_b": 320.0,
+    "active_params_decode_b": 18.0,
+    "active_params_prefill_b": 18.0,
+    "layers": 45,
+    "hidden_size": 4096,
+    "attention": {
+      "full_layers": 11,
+      "linear_layers": 34,
+      "full_q_heads_per_layer": 64,
+      "full_head_dim": 512,
+      "kv_bytes_per_token_bf16": 11264,
+      "kv_read_cap_tokens": 2048,
+      "linear_heads_per_layer": 64,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 71303168
+    },
+    "moe": true,
+    "notes": "34 KDA linear-attention layers plus 11 NoPE sparse-MLA layers (top-2048), 288 routed experts top-8, 42 MoE layers.",
+    "source": "zai-org/GLM-5.3-Flash config; gangliao.ai architecture analysis"
+  },
+  {
+    "key": "qwen3.8-flash-next",
+    "name": "Qwen3.8-Flash-Next",
+    "aliases": [
+      "qwen3.8-flash-next",
+      "qwen38flashnext",
+      "qwen3.8-flash",
+      "qwen4-exp-125b-a6b"
+    ],
+    "total_params_b": 176.0,
+    "active_params_decode_b": 6.0,
+    "active_params_prefill_b": 6.0,
+    "layers": 48,
+    "hidden_size": 2560,
+    "attention": {
+      "full_layers": 12,
+      "linear_layers": 36,
+      "full_q_heads_per_layer": 24,
+      "full_head_dim": 256,
+      "kv_bytes_per_token_bf16": 24576,
+      "kv_read_cap_tokens": 2048,
+      "linear_heads_per_layer": 48,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 56623104
+    },
+    "moe": true,
+    "notes": "125B backbone (6B active) + 51B n-gram embedding table + 4B MTP head. 36 GDN layers and 12 QSA sparse-attention layers. Total includes the n-gram table.",
+    "source": "Qwen/Qwen3.8-Flash-Next model card; config and architecture notes"
+  },
+  {
+    "key": "qwen3.8-27b",
+    "name": "Qwen3.8-27B",
+    "aliases": [
+      "qwen3.8-27b",
+      "qwen3.8-27b-ctx",
+      "qwen3.8-27b-mtp",
+      "qwen3.8 27b"
+    ],
+    "total_params_b": 27.3,
+    "active_params_decode_b": 27.3,
+    "active_params_prefill_b": 27.3,
+    "layers": 64,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 16,
+      "linear_layers": 48,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 65536,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 48,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 75497472
+    },
+    "moe": false,
+    "notes": "Hybrid GDN/full-attention dense model. Attention split approximated as 3:1 linear:full; NInfer supports compressed KV formats on it.",
+    "source": "Qwen3.8 family; measurements on NInfer/llama.cpp"
+  },
+  {
+    "key": "qwen3.6-27b",
+    "name": "Qwen3.6-27B",
+    "aliases": [
+      "qwen3.6-27b",
+      "qwen3.6 27b"
+    ],
+    "total_params_b": 27.3,
+    "active_params_decode_b": 27.3,
+    "active_params_prefill_b": 27.3,
+    "layers": 64,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 16,
+      "linear_layers": 48,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 65536,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 48,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 75497472
+    },
+    "moe": false,
+    "notes": "Hybrid GDN/full-attention dense 27B predecessor of Qwen3.8-27B.",
+    "source": "Qwen3.6 family; measurements on NInfer/llama.cpp"
+  },
+  {
+    "key": "qwen3.6-35b-a3b",
+    "name": "Qwen3.6-35B-A3B",
+    "aliases": [
+      "qwen3.6-35b-a3b",
+      "qwen3.6-35b",
+      "qwen4-35b-a3b",
+      "qwen4 35b"
+    ],
+    "total_params_b": 35.0,
+    "active_params_decode_b": 3.0,
+    "active_params_prefill_b": 3.0,
+    "layers": 48,
+    "hidden_size": 2048,
+    "attention": {
+      "full_layers": 12,
+      "linear_layers": 36,
+      "full_q_heads_per_layer": 16,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 12288,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 32,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 37748736
+    },
+    "moe": true,
+    "notes": "35B-A3B hybrid GDN/attention MoE. Qwen4-35B-A3B is close enough to share this descriptor.",
+    "source": "Qwen3.6/Qwen4 family; measurements on NInfer/Strata/llama.cpp"
+  },
+  {
+    "key": "gemma-4-26b-a4b",
+    "name": "Gemma 4 26B-A4B",
+    "aliases": [
+      "gemma-4-26b-a4b",
+      "gemma4-26b-a4b",
+      "gemma 4 26b a4b-it",
+      "gemma-4-26b-a4b-it"
+    ],
+    "total_params_b": 26.0,
+    "active_params_decode_b": 4.0,
+    "active_params_prefill_b": 4.0,
+    "layers": 30,
+    "hidden_size": 2816,
+    "attention": {
+      "full_layers": 30,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 16,
+      "full_head_dim": 256,
+      "kv_bytes_per_token_bf16": 245760,
+      "kv_read_cap_tokens": 1024,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": true,
+    "notes": "Gemma 4 A4B MoE with mostly local/sliding attention. Cache read is capped at a 1024-token window for this effective model.",
+    "source": "Gemma 4 family; measurements on NInfer/llama.cpp"
+  },
+  {
+    "key": "gemma-4-31b",
+    "name": "Gemma 4 31B",
+    "aliases": [
+      "gemma-4-31b",
+      "gemma4-31b",
+      "gemma-4-31b-it",
+      "gemma4-31b-qat"
+    ],
+    "total_params_b": 31.0,
+    "active_params_decode_b": 31.0,
+    "active_params_prefill_b": 31.0,
+    "layers": 62,
+    "hidden_size": 5376,
+    "attention": {
+      "full_layers": 62,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 507904,
+      "kv_read_cap_tokens": 1024,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense Gemma 4 with local/global attention; cache read approximated with a 1024-token effective cap.",
+    "source": "Gemma 4 family; measurements on NInfer/llama.cpp"
+  },
+  {
+    "key": "gemma-4-12b",
+    "name": "Gemma 4 12B",
+    "aliases": [
+      "gemma-4-12b",
+      "gemma4-12b",
+      "gemma-4-12b-it"
+    ],
+    "total_params_b": 12.0,
+    "active_params_decode_b": 12.0,
+    "active_params_prefill_b": 12.0,
+    "layers": 48,
+    "hidden_size": 3840,
+    "attention": {
+      "full_layers": 48,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 16,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 196608,
+      "kv_read_cap_tokens": 1024,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense Gemma 4 12B; local/global attention approximated with a 1024-token effective cap.",
+    "source": "Gemma 4 family"
+  },
+  {
+    "key": "qwen3.5-122b-a10b",
+    "name": "Qwen3.5-122B-A10B",
+    "aliases": [
+      "qwen3.5-122b-a10b"
+    ],
+    "total_params_b": 122.0,
+    "active_params_decode_b": 10.0,
+    "active_params_prefill_b": 10.0,
+    "layers": 48,
+    "hidden_size": 4096,
+    "attention": {
+      "full_layers": 12,
+      "linear_layers": 36,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 24576,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 32,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 37748736
+    },
+    "moe": true,
+    "notes": "Qwen3.5 hybrid MoE 122B-A10B.",
+    "source": "Qwen3.5 family; measurements on llama.cpp"
+  },
+  {
+    "key": "gpt-oss-20b",
+    "name": "gpt-oss-20b",
+    "aliases": [
+      "gpt-oss-20b",
+      "gpt-oss 20b",
+      "gpt-oss:20b"
+    ],
+    "total_params_b": 21.0,
+    "active_params_decode_b": 3.6,
+    "active_params_prefill_b": 3.6,
+    "layers": 24,
+    "hidden_size": 2880,
+    "attention": {
+      "full_layers": 24,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 64,
+      "full_head_dim": 64,
+      "kv_bytes_per_token_bf16": 49152,
+      "kv_read_cap_tokens": 4096,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": true,
+    "notes": "MXFP4 MoE, alternating local/full attention approximated with a 4096-token cap.",
+    "source": "OpenAI gpt-oss model card"
+  },
+  {
+    "key": "gpt-oss-120b",
+    "name": "gpt-oss-120b",
+    "aliases": [
+      "gpt-oss-120b",
+      "gpt-oss 120b"
+    ],
+    "total_params_b": 117.0,
+    "active_params_decode_b": 5.1,
+    "active_params_prefill_b": 5.1,
+    "layers": 36,
+    "hidden_size": 2880,
+    "attention": {
+      "full_layers": 36,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 64,
+      "full_head_dim": 64,
+      "kv_bytes_per_token_bf16": 73728,
+      "kv_read_cap_tokens": 4096,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": true,
+    "notes": "MXFP4 MoE, alternating local/full attention approximated with a 4096-token cap.",
+    "source": "OpenAI gpt-oss model card"
+  },
+  {
+    "key": "qwen3-8b",
+    "name": "Qwen3 8B",
+    "aliases": [
+      "qwen3-8b",
+      "qwen3 8b"
+    ],
+    "total_params_b": 8.2,
+    "active_params_decode_b": 8.2,
+    "active_params_prefill_b": 8.2,
+    "layers": 36,
+    "hidden_size": 4096,
+    "attention": {
+      "full_layers": 36,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 147456,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense Qwen3 GQA model.",
+    "source": "Qwen3 model card"
+  },
+  {
+    "key": "qwen3-32b",
+    "name": "Qwen3 32B",
+    "aliases": [
+      "qwen3-32b",
+      "qwen3 32b"
+    ],
+    "total_params_b": 32.8,
+    "active_params_decode_b": 32.8,
+    "active_params_prefill_b": 32.8,
+    "layers": 64,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 64,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 64,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 262144,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense Qwen3 GQA model.",
+    "source": "Qwen3 model card"
+  },
+  {
+    "key": "qwen3-30b-a3b",
+    "name": "Qwen3 30B-A3B",
+    "aliases": [
+      "qwen3-30b-a3b",
+      "qwen3-30b-a3b-thinking",
+      "qwen3-coder-30b-a3b",
+      "qwen3-coder-30b-a3b-instruct"
+    ],
+    "total_params_b": 30.5,
+    "active_params_decode_b": 3.3,
+    "active_params_prefill_b": 3.3,
+    "layers": 48,
+    "hidden_size": 2048,
+    "attention": {
+      "full_layers": 48,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 98304,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": true,
+    "notes": "Qwen3 MoE 30B-A3B (including Coder and Thinking variants).",
+    "source": "Qwen3 model card"
+  },
+  {
+    "key": "qwen2.5-coder-14b",
+    "name": "Qwen2.5-Coder-14B",
+    "aliases": [
+      "qwen2.5-coder-14b",
+      "qwen2.5-coder-14b-instruct"
+    ],
+    "total_params_b": 14.8,
+    "active_params_decode_b": 14.8,
+    "active_params_prefill_b": 14.8,
+    "layers": 48,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 48,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 40,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 196608,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense Qwen2.5 GQA model.",
+    "source": "Qwen2.5 model card"
+  },
+  {
+    "key": "llama3.1-8b",
+    "name": "Llama 3.1 8B",
+    "aliases": [
+      "llama3.1-8b",
+      "llama-3.1-8b",
+      "llama3.1-8b-instruct",
+      "llama-3.1-8b-instruct"
+    ],
+    "total_params_b": 8.0,
+    "active_params_decode_b": 8.0,
+    "active_params_prefill_b": 8.0,
+    "layers": 32,
+    "hidden_size": 4096,
+    "attention": {
+      "full_layers": 32,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 131072,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense Llama 3.1 GQA model.",
+    "source": "Meta Llama 3.1 model card"
+  },
+  {
+    "key": "llama3.2-1b",
+    "name": "Llama 3.2 1B",
+    "aliases": [
+      "llama3.2-1b",
+      "llama-3.2-1b"
+    ],
+    "total_params_b": 1.2,
+    "active_params_decode_b": 1.2,
+    "active_params_prefill_b": 1.2,
+    "layers": 16,
+    "hidden_size": 2048,
+    "attention": {
+      "full_layers": 16,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 64,
+      "kv_bytes_per_token_bf16": 32768,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Small dense Llama GQA model.",
+    "source": "Meta Llama 3.2 model card"
+  },
+  {
+    "key": "bonsai-2-27b",
+    "name": "Ternary Bonsai 2 27B",
+    "aliases": [
+      "bonsai-2-27b",
+      "ternary bonsai 2 27b",
+      "ternary-bonsai-2-27b"
+    ],
+    "total_params_b": 27.0,
+    "active_params_decode_b": 27.0,
+    "active_params_prefill_b": 27.0,
+    "layers": 64,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 16,
+      "linear_layers": 48,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 65536,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 48,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 75497472
+    },
+    "moe": false,
+    "notes": "Low-bit dense model in the NInfer campaign; hybrid long-context architecture approximated like its Qwen3.8-class sibling.",
+    "source": "NInfer campaign measurements (weights 6.7 GiB for 27B)"
+  },
+  {
+    "key": "flint-40b-a2.5b",
+    "name": "Flint 40B-A2.5B",
+    "aliases": [
+      "flint-40b-a2.5b",
+      "flint-40b"
+    ],
+    "total_params_b": 40.0,
+    "active_params_decode_b": 2.5,
+    "active_params_prefill_b": 2.5,
+    "layers": 48,
+    "hidden_size": 2048,
+    "attention": {
+      "full_layers": 48,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 98304,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": true,
+    "notes": "Sparse MoE model appearing in the llm-speed corpus.",
+    "source": "llm-speed corpus; architecture approximated"
+  },
+  {
+    "key": "wicked-tutu-31b",
+    "name": "Wicked Tutu 31B",
+    "aliases": [
+      "wicked-tutu-31b",
+      "wicked tutu 31b"
+    ],
+    "total_params_b": 31.0,
+    "active_params_decode_b": 31.0,
+    "active_params_prefill_b": 31.0,
+    "layers": 64,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 64,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 262144,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense 31B fine-tune in llm-speed corpus; GQA architecture approximated.",
+    "source": "llm-speed corpus"
+  },
+  {
+    "key": "bielik-11b",
+    "name": "Bielik 11B",
+    "aliases": [
+      "bielik-11b"
+    ],
+    "total_params_b": 11.0,
+    "active_params_decode_b": 11.0,
+    "active_params_prefill_b": 11.0,
+    "layers": 40,
+    "hidden_size": 4096,
+    "attention": {
+      "full_layers": 40,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 163840,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense 11B GQA model from the used-Tesla benchmark set.",
+    "source": "AgileSoftware used Tesla benchmark; architecture approximated"
+  },
+  {
+    "key": "pllum-12b",
+    "name": "PLLuM 12B",
+    "aliases": [
+      "pllum-12b"
+    ],
+    "total_params_b": 12.0,
+    "active_params_decode_b": 12.0,
+    "active_params_prefill_b": 12.0,
+    "layers": 40,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 40,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 40,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 163840,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Dense 12B GQA model from the used-Tesla benchmark set.",
+    "source": "AgileSoftware used Tesla benchmark; architecture approximated"
+  },
+  {
+    "key": "qwen3.5-9b",
+    "name": "Qwen3.5 9B",
+    "aliases": [
+      "qwen3.5-9b",
+      "qwen3-5-9b"
+    ],
+    "total_params_b": 9.0,
+    "active_params_decode_b": 9.0,
+    "active_params_prefill_b": 9.0,
+    "layers": 40,
+    "hidden_size": 4096,
+    "attention": {
+      "full_layers": 10,
+      "linear_layers": 30,
+      "full_q_heads_per_layer": 16,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 24576,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 24,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 25165824
+    },
+    "moe": false,
+    "notes": "Hybrid GDN/attention dense model.",
+    "source": "Qwen3.5 family; architecture approximated"
+  },
+  {
+    "key": "qwen3.5-27b",
+    "name": "Qwen3.5 27B",
+    "aliases": [
+      "qwen3.5-27b",
+      "qwen3-5-27b"
+    ],
+    "total_params_b": 27.3,
+    "active_params_decode_b": 27.3,
+    "active_params_prefill_b": 27.3,
+    "layers": 64,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 16,
+      "linear_layers": 48,
+      "full_q_heads_per_layer": 32,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 65536,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 48,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 75497472
+    },
+    "moe": false,
+    "notes": "Hybrid GDN/attention dense model.",
+    "source": "Qwen3.5 family; architecture approximated"
+  },
+  {
+    "key": "qwen3.5-0.8b",
+    "name": "Qwen3.5 0.8B",
+    "aliases": [
+      "qwen3.5-0.8b"
+    ],
+    "total_params_b": 0.8,
+    "active_params_decode_b": 0.8,
+    "active_params_prefill_b": 0.8,
+    "layers": 24,
+    "hidden_size": 1024,
+    "attention": {
+      "full_layers": 24,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 16,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 49152,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": false,
+    "notes": "Small dense model in the llm-speed/Qwen3.5 family.",
+    "source": "Qwen3.5 family; architecture approximated"
+  },
+  {
+    "key": "ornith-1.5-35b-a3b",
+    "name": "Ornith 1.5 35B-A3B",
+    "aliases": [
+      "ornith1.5-35b-a3b",
+      "ornith-1-5-35b",
+      "ornith1.5-35b"
+    ],
+    "total_params_b": 35.0,
+    "active_params_decode_b": 3.0,
+    "active_params_prefill_b": 3.0,
+    "layers": 48,
+    "hidden_size": 2048,
+    "attention": {
+      "full_layers": 12,
+      "linear_layers": 36,
+      "full_q_heads_per_layer": 16,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 12288,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 32,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 37748736
+    },
+    "moe": true,
+    "notes": "Qwen3.6-class 35B-A3B hybrid MoE fine-tune.",
+    "source": "llamaperf reports; architecture approximated from Qwen3.6 35B-A3B"
+  },
+  {
+    "key": "inkling-2-mini-26b",
+    "name": "Inkling 2 Mini 26B",
+    "aliases": [
+      "inkling-2-mini-26b",
+      "inkling-2-mini",
+      "inkling2-mini"
+    ],
+    "total_params_b": 26.0,
+    "active_params_decode_b": 3.4,
+    "active_params_prefill_b": 3.4,
+    "layers": 48,
+    "hidden_size": 2048,
+    "attention": {
+      "full_layers": 12,
+      "linear_layers": 36,
+      "full_q_heads_per_layer": 16,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 12288,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 32,
+      "linear_key_dim": 128,
+      "linear_value_dim": 128,
+      "recurrent_state_bytes": 37748736
+    },
+    "moe": true,
+    "notes": "26B-A3.4B agentic/coding MoE.",
+    "source": "llamaperf reports; architecture approximated"
+  },
+  {
+    "key": "deepseek-v4-flash",
+    "name": "DeepSeek V4 Flash 284B",
+    "aliases": [
+      "deepseek-v4-flash",
+      "deepseek-v4-flash-284b",
+      "deepseek v4 flash"
+    ],
+    "total_params_b": 284.0,
+    "active_params_decode_b": 13.0,
+    "active_params_prefill_b": 13.0,
+    "layers": 40,
+    "hidden_size": 5120,
+    "attention": {
+      "full_layers": 40,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 64,
+      "full_head_dim": 512,
+      "kv_bytes_per_token_bf16": 2048,
+      "kv_read_cap_tokens": 640,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 5200000
+    },
+    "moe": true,
+    "notes": "284B-A13B sparse/hybrid DeepSeek V4 Flash.",
+    "source": "llamaperf reports; architecture approximated from DeepSeek V4.1 Flash"
+  },
+  {
+    "key": "kimi-k2.5-1000b",
+    "name": "Kimi K2.5 1000B",
+    "aliases": [
+      "kimi-k2.5-1000b",
+      "kimi-k2-5",
+      "kimi-k2.5"
+    ],
+    "total_params_b": 1000.0,
+    "active_params_decode_b": 32.0,
+    "active_params_prefill_b": 32.0,
+    "layers": 61,
+    "hidden_size": 7168,
+    "attention": {
+      "full_layers": 61,
+      "linear_layers": 0,
+      "full_q_heads_per_layer": 64,
+      "full_head_dim": 128,
+      "kv_bytes_per_token_bf16": 249856,
+      "kv_read_cap_tokens": null,
+      "linear_heads_per_layer": 0,
+      "linear_key_dim": 0,
+      "linear_value_dim": 0,
+      "recurrent_state_bytes": 0
+    },
+    "moe": true,
+    "notes": "1000B-A32B MoE; mostly appears as an offloaded/very-large-model report.",
+    "source": "llamaperf reports; architecture approximated"
+  }
+]

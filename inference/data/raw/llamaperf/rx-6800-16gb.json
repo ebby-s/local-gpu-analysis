@@ -1,0 +1,61 @@
+{
+ "slug": "rx-6800-16gb",
+ "total_matching": 3,
+ "fetched": 3,
+ "reports": [
+  {
+   "url": "https://llamaperf.com/report/33e8a55e-d1d4-4b63-aa92-d60941fb67ef",
+   "hardware": "AMD RX 6800 16GB",
+   "hardware_slug": "rx-6800-16gb",
+   "gpu_count": 1,
+   "model": "Qwen4 Unbound v1.4",
+   "model_family_slug": "qwen4",
+   "parameters_b": 35,
+   "active_parameters_b": 3,
+   "quant": "IQ3_XXS",
+   "engine": "llama.cpp",
+   "engine_slug": "llama-cpp",
+   "context_length": 524288,
+   "generation_tokens_per_second": 64.1,
+   "prompt_tokens_per_second": 317.7,
+   "run_kind": "speculative",
+   "reported_on": "2026-12-16"
+  },
+  {
+   "url": "https://llamaperf.com/report/053eb96d-085b-45fc-b24a-b693643dc7a6",
+   "hardware": "AMD RX 6800 16GB",
+   "hardware_slug": "rx-6800-16gb",
+   "gpu_count": 2,
+   "model": "Qwen4 Heretic",
+   "model_family_slug": "qwen4",
+   "parameters_b": 35,
+   "active_parameters_b": 3,
+   "quant": "Q4_K_M",
+   "engine": "Strata-SpecPipe",
+   "engine_slug": null,
+   "context_length": null,
+   "generation_tokens_per_second": 181.8,
+   "prompt_tokens_per_second": 803.3,
+   "run_kind": "speculative",
+   "reported_on": "2026-12-07"
+  },
+  {
+   "url": "https://llamaperf.com/report/f828954e-bcd9-43db-a09c-d53c3c768287",
+   "hardware": "AMD RX 6800 16GB",
+   "hardware_slug": "rx-6800-16gb",
+   "gpu_count": 2,
+   "model": "Qwen3.8 27B",
+   "model_family_slug": "qwen3-8",
+   "parameters_b": 27,
+   "active_parameters_b": null,
+   "quant": "IQ4_XS",
+   "engine": "llama.cpp",
+   "engine_slug": "llama-cpp",
+   "context_length": 131072,
+   "generation_tokens_per_second": 45,
+   "prompt_tokens_per_second": null,
+   "run_kind": "plain",
+   "reported_on": "2026-09-09"
+  }
+ ]
+}

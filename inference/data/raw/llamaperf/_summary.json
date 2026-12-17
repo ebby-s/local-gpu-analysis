@@ -1,0 +1,182 @@
+{
+  "tesla-p40-24gb": {
+    "total": 14,
+    "plain": 5,
+    "mapped_sku": "p40_24gb"
+  },
+  "tesla-p100-16gb": {
+    "total": 17,
+    "plain": 9,
+    "mapped_sku": "p100_16gb_pcie"
+  },
+  "v100-16gb": {
+    "total": 23,
+    "plain": 7,
+    "mapped_sku": "v100_16gb_sxm2"
+  },
+  "v100-32gb": {
+    "total": 46,
+    "plain": 12,
+    "mapped_sku": "v100_32gb_sxm2"
+  },
+  "amd-mi50-16gb": {
+    "total": 8,
+    "plain": 4,
+    "mapped_sku": "mi50_16gb"
+  },
+  "amd-mi50-32gb": {
+    "total": 17,
+    "plain": 8,
+    "mapped_sku": "mi50_32gb"
+  },
+  "rtx-a4000-16gb": {
+    "total": 3,
+    "plain": 0,
+    "mapped_sku": "rtx_a4000_16gb"
+  },
+  "rtx-3090": {
+    "total": 313,
+    "plain": 79,
+    "mapped_sku": "rtx_3090_24gb"
+  },
+  "rtx-3090-ti": {
+    "total": 17,
+    "plain": 3,
+    "mapped_sku": "rtx_3090_ti_24gb"
+  },
+  "rtx-4090": {
+    "total": 83,
+    "plain": 22,
+    "mapped_sku": "rtx_4090_24gb"
+  },
+  "rtx-5090": {
+    "total": 205,
+    "plain": 44,
+    "mapped_sku": "rtx_5090_32gb"
+  },
+  "rtx-5060-ti-16gb": {
+    "total": 106,
+    "plain": 28,
+    "mapped_sku": "rtx_5060_ti_16gb"
+  },
+  "rtx-5080": {
+    "total": 60,
+    "plain": 18,
+    "mapped_sku": "rtx_5080_16gb"
+  },
+  "rtx-4080": {
+    "total": 15,
+    "plain": 1,
+    "mapped_sku": "rtx_4080_16gb"
+  },
+  "rtx-4080-super": {
+    "total": 10,
+    "plain": 5,
+    "mapped_sku": "rtx_4080_super_16gb"
+  },
+  "rtx-4070-ti-super": {
+    "total": 16,
+    "plain": 2,
+    "mapped_sku": "rtx_4070_ti_super_16gb"
+  },
+  "rtx-4060-ti-16gb": {
+    "total": 16,
+    "plain": 2,
+    "mapped_sku": "rtx_4060_ti_16gb"
+  },
+  "rtx-a5000": {
+    "total": 1,
+    "plain": 1,
+    "mapped_sku": "rtx_a5000_24gb"
+  },
+  "rtx-a6000-48gb": {
+    "total": 4,
+    "plain": 1,
+    "mapped_sku": "rtx_a6000_48gb"
+  },
+  "quadro-rtx-6000": {
+    "total": 1,
+    "plain": 0,
+    "mapped_sku": "quadro_rtx_6000_24gb"
+  },
+  "a40-48gb": {
+    "total": 9,
+    "plain": 3,
+    "mapped_sku": "a40_48gb"
+  },
+  "l40s": {
+    "total": 4,
+    "plain": 1,
+    "mapped_sku": "l40s_48gb"
+  },
+  "t4-16gb": {
+    "total": 6,
+    "plain": 3,
+    "mapped_sku": "t4_16gb"
+  },
+  "rx-6800-16gb": {
+    "total": 3,
+    "plain": 1,
+    "mapped_sku": "rx_6800_16gb"
+  },
+  "rx-6800-xt-16gb": {
+    "total": 11,
+    "plain": 2,
+    "mapped_sku": "rx_6800_xt_16gb"
+  },
+  "rx-6900-xt-16gb": {
+    "total": 8,
+    "plain": 0,
+    "mapped_sku": "rx_6900_xt_16gb"
+  },
+  "rx-7800-xt-16gb": {
+    "total": 18,
+    "plain": 4,
+    "mapped_sku": "rx_7800_xt_16gb"
+  },
+  "rx-7900-xt": {
+    "total": 20,
+    "plain": 8,
+    "mapped_sku": "rx_7900_xt_20gb"
+  },
+  "rx-7900-xtx": {
+    "total": 89,
+    "plain": 34,
+    "mapped_sku": "rx_7900_xtx_24gb"
+  },
+  "rx-9070": {
+    "total": 15,
+    "plain": 4,
+    "mapped_sku": "rx_9070_16gb"
+  },
+  "rx-9070-xt-16gb": {
+    "total": 66,
+    "plain": 13,
+    "mapped_sku": "rx_9070_xt_16gb"
+  },
+  "rx-9060-xt-16gb": {
+    "total": 19,
+    "plain": 6,
+    "mapped_sku": "rx_9060_xt_16gb"
+  },
+  "rtx-3060-12gb": {
+    "total": 122,
+    "plain": 26,
+    "mapped_sku": null
+  },
+  "rtx-3080-20gb": {
+    "total": 17,
+    "plain": 5,
+    "mapped_sku": null
+  },
+  "rtx-3080-ti": {
+    "total": 9,
+    "plain": 2,
+    "mapped_sku": null
+  },
+  "rtx-2080-ti-22gb": {
+    "total": 13,
+    "plain": 3,
+    "mapped_sku": null
+  }
+}

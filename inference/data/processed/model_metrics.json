@@ -1,0 +1,340 @@
+{
+  "prefill": {
+    "roofline_baseline": {
+      "label": "roofline ceiling",
+      "n": 246,
+      "mdape_pct": 80.03611036943825,
+      "med_abs_log_error": 1.611250236224913,
+      "factor2_pct": 8.94308943089431,
+      "within_50pct": 8.94308943089431,
+      "bias_log_ratio": -1.8343575592869694
+    },
+    "ridge": {
+      "label": "ridge alpha=100.0",
+      "n": 246,
+      "mdape_pct": 48.85515052757267,
+      "med_abs_log_error": 0.44779886835292004,
+      "factor2_pct": 70.73170731707317,
+      "within_50pct": 50.81300813008131,
+      "bias_log_ratio": 0.019056404108996942
+    },
+    "gbdt": {
+      "label": "hist gradient boosting",
+      "n": 246,
+      "mdape_pct": 34.65067470783193,
+      "med_abs_log_error": 0.345486014292677,
+      "factor2_pct": 77.23577235772358,
+      "within_50pct": 66.26016260162602,
+      "bias_log_ratio": -0.06410877112718415
+    },
+    "chosen": "gbdt",
+    "chosen_cv": {
+      "label": "gbdt",
+      "n": 246,
+      "mdape_pct": 34.65067470783193,
+      "med_abs_log_error": 0.345486014292677,
+      "factor2_pct": 77.23577235772358,
+      "within_50pct": 66.26016260162602,
+      "bias_log_ratio": -0.06410877112718415
+    },
+    "by_engine": {
+      "ggml": {
+        "label": "ggml",
+        "n": 163,
+        "mdape_pct": 31.797094236194347,
+        "med_abs_log_error": 0.30634424807986577,
+        "factor2_pct": 78.52760736196319,
+        "within_50pct": 69.32515337423312,
+        "bias_log_ratio": -0.07084186783791006
+      },
+      "ninfer": {
+        "label": "ninfer",
+        "n": 33,
+        "mdape_pct": 31.95760546077746,
+        "med_abs_log_error": 0.34182934013616645,
+        "factor2_pct": 93.93939393939394,
+        "within_50pct": 81.81818181818183,
+        "bias_log_ratio": -0.004138126539075859
+      },
+      "other": {
+        "label": "other",
+        "n": 36,
+        "mdape_pct": 67.65204223089711,
+        "med_abs_log_error": 0.5683910110567256,
+        "factor2_pct": 61.111111111111114,
+        "within_50pct": 47.22222222222222,
+        "bias_log_ratio": 0.00784866450416585
+      },
+      "strata": {
+        "label": "strata",
+        "n": 14,
+        "mdape_pct": 52.57671409014895,
+        "med_abs_log_error": 0.5809328839279222,
+        "factor2_pct": 64.28571428571429,
+        "within_50pct": 42.857142857142854,
+        "bias_log_ratio": -0.31210907043345903
+      }
+    },
+    "by_gpu_family": {
+      "Ada": {
+        "label": "Ada",
+        "n": 46,
+        "mdape_pct": 29.784791182553455,
+        "med_abs_log_error": 0.31478696391230127,
+        "factor2_pct": 71.73913043478261,
+        "within_50pct": 67.3913043478261,
+        "bias_log_ratio": 0.05860338382888417
+      },
+      "Ampere": {
+        "label": "Ampere",
+        "n": 59,
+        "mdape_pct": 35.67494522405953,
+        "med_abs_log_error": 0.3771636947089777,
+        "factor2_pct": 84.7457627118644,
+        "within_50pct": 66.10169491525424,
+        "bias_log_ratio": -0.07771166521682278
+      },
+      "Blackwell": {
+        "label": "Blackwell",
+        "n": 35,
+        "mdape_pct": 32.08898895133778,
+        "med_abs_log_error": 0.2783056681776252,
+        "factor2_pct": 77.14285714285715,
+        "within_50pct": 60.0,
+        "bias_log_ratio": 0.023744616003047624
+      },
+      "Pascal": {
+        "label": "Pascal",
+        "n": 16,
+        "mdape_pct": 17.964088818600963,
+        "med_abs_log_error": 0.16489877166955128,
+        "factor2_pct": 87.5,
+        "within_50pct": 81.25,
+        "bias_log_ratio": 0.24399659401621937
+      },
+      "RDNA2": {
+        "label": "RDNA2",
+        "n": 1,
+        "mdape_pct": 62.55910235487643,
+        "med_abs_log_error": 0.48587145645565544,
+        "factor2_pct": 100.0,
+        "within_50pct": 0.0,
+        "bias_log_ratio": 0.48587145645565544
+      },
+      "RDNA3": {
+        "label": "RDNA3",
+        "n": 15,
+        "mdape_pct": 73.07246725258881,
+        "med_abs_log_error": 0.6639209136376162,
+        "factor2_pct": 53.333333333333336,
+        "within_50pct": 40.0,
+        "bias_log_ratio": -0.5746418432917314
+      },
+      "RDNA4": {
+        "label": "RDNA4",
+        "n": 7,
+        "mdape_pct": 46.425789380474214,
+        "med_abs_log_error": 0.3813485569957549,
+        "factor2_pct": 57.14285714285714,
+        "within_50pct": 57.14285714285714,
+        "bias_log_ratio": 0.49518746493679444
+      },
+      "Turing": {
+        "label": "Turing",
+        "n": 11,
+        "mdape_pct": 43.43782894435645,
+        "med_abs_log_error": 0.5698297801356893,
+        "factor2_pct": 81.81818181818183,
+        "within_50pct": 81.81818181818183,
+        "bias_log_ratio": -0.5994240436294138
+      },
+      "Vega": {
+        "label": "Vega",
+        "n": 6,
+        "mdape_pct": 57.21907941987018,
+        "med_abs_log_error": 0.4360738764445146,
+        "factor2_pct": 83.33333333333334,
+        "within_50pct": 50.0,
+        "bias_log_ratio": 0.41126590925378287
+      },
+      "Volta": {
+        "label": "Volta",
+        "n": 50,
+        "mdape_pct": 25.044814016291557,
+        "med_abs_log_error": 0.2632198516249012,
+        "factor2_pct": 78.0,
+        "within_50pct": 74.0,
+        "bias_log_ratio": -0.19646038414451994
+      }
+    }
+  },
+  "decode": {
+    "roofline_baseline": {
+      "label": "roofline ceiling",
+      "n": 325,
+      "mdape_pct": 40.80695713226666,
+      "med_abs_log_error": 0.524366170130171,
+      "factor2_pct": 59.692307692307686,
+      "within_50pct": 59.692307692307686,
+      "bias_log_ratio": -0.7513039473919474
+    },
+    "ridge": {
+      "label": "ridge alpha=100.0",
+      "n": 325,
+      "mdape_pct": 32.55140949007795,
+      "med_abs_log_error": 0.29480125337384966,
+      "factor2_pct": 86.76923076923076,
+      "within_50pct": 70.76923076923077,
+      "bias_log_ratio": 0.06470540429914877
+    },
+    "gbdt": {
+      "label": "hist gradient boosting",
+      "n": 325,
+      "mdape_pct": 21.586248192883208,
+      "med_abs_log_error": 0.21179238199316514,
+      "factor2_pct": 85.84615384615385,
+      "within_50pct": 76.61538461538461,
+      "bias_log_ratio": -0.00564808170989631
+    },
+    "chosen": "gbdt",
+    "chosen_cv": {
+      "label": "gbdt",
+      "n": 325,
+      "mdape_pct": 21.586248192883208,
+      "med_abs_log_error": 0.21179238199316514,
+      "factor2_pct": 85.84615384615385,
+      "within_50pct": 76.61538461538461,
+      "bias_log_ratio": -0.00564808170989631
+    },
+    "by_engine": {
+      "ggml": {
+        "label": "ggml",
+        "n": 219,
+        "mdape_pct": 21.586248192883208,
+        "med_abs_log_error": 0.2111346447944507,
+        "factor2_pct": 84.01826484018264,
+        "within_50pct": 76.25570776255708,
+        "bias_log_ratio": -0.04691343956545975
+      },
+      "ninfer": {
+        "label": "ninfer",
+        "n": 36,
+        "mdape_pct": 10.520983493505975,
+        "med_abs_log_error": 0.10804877790803083,
+        "factor2_pct": 97.22222222222221,
+        "within_50pct": 97.22222222222221,
+        "bias_log_ratio": 0.05198274118016032
+      },
+      "other": {
+        "label": "other",
+        "n": 55,
+        "mdape_pct": 32.33648782571823,
+        "med_abs_log_error": 0.32153376034810593,
+        "factor2_pct": 85.45454545454545,
+        "within_50pct": 72.72727272727273,
+        "bias_log_ratio": 0.040810405105197615
+      },
+      "strata": {
+        "label": "strata",
+        "n": 15,
+        "mdape_pct": 52.81866585290109,
+        "med_abs_log_error": 0.4240818420067342,
+        "factor2_pct": 86.66666666666667,
+        "within_50pct": 46.666666666666664,
+        "bias_log_ratio": 0.2881643830565163
+      }
+    },
+    "by_gpu_family": {
+      "Ada": {
+        "label": "Ada",
+        "n": 56,
+        "mdape_pct": 22.935091724364753,
+        "med_abs_log_error": 0.22114191784456672,
+        "factor2_pct": 85.71428571428571,
+        "within_50pct": 75.0,
+        "bias_log_ratio": 0.2208672413989589
+      },
+      "Ampere": {
+        "label": "Ampere",
+        "n": 84,
+        "mdape_pct": 17.445693417782397,
+        "med_abs_log_error": 0.18354788798949745,
+        "factor2_pct": 90.47619047619048,
+        "within_50pct": 78.57142857142857,
+        "bias_log_ratio": 0.05412758637299753
+      },
+      "Blackwell": {
+        "label": "Blackwell",
+        "n": 61,
+        "mdape_pct": 21.990434575945493,
+        "med_abs_log_error": 0.2121166060063007,
+        "factor2_pct": 90.1639344262295,
+        "within_50pct": 85.24590163934425,
+        "bias_log_ratio": -0.022820309754555654
+      },
+      "Pascal": {
+        "label": "Pascal",
+        "n": 22,
+        "mdape_pct": 59.80562843331474,
+        "med_abs_log_error": 0.6284526735231049,
+        "factor2_pct": 63.63636363636363,
+        "within_50pct": 27.27272727272727,
+        "bias_log_ratio": 0.036027488952709824
+      },
+      "RDNA2": {
+        "label": "RDNA2",
+        "n": 2,
+        "mdape_pct": 37.74838227761082,
+        "med_abs_log_error": 0.49911820411449925,
+        "factor2_pct": 50.0,
+        "within_50pct": 50.0,
+        "bias_log_ratio": -0.49911820411449925
+      },
+      "RDNA3": {
+        "label": "RDNA3",
+        "n": 23,
+        "mdape_pct": 23.392169536740592,
+        "med_abs_log_error": 0.22468528844591837,
+        "factor2_pct": 86.95652173913044,
+        "within_50pct": 78.26086956521739,
+        "bias_log_ratio": 0.03610418763100936
+      },
+      "RDNA4": {
+        "label": "RDNA4",
+        "n": 7,
+        "mdape_pct": 33.607776327218694,
+        "med_abs_log_error": 0.28973827946260416,
+        "factor2_pct": 85.71428571428571,
+        "within_50pct": 85.71428571428571,
+        "bias_log_ratio": -0.17041449533682404
+      },
+      "Turing": {
+        "label": "Turing",
+        "n": 13,
+        "mdape_pct": 15.182391728082688,
+        "med_abs_log_error": 0.14134670100839603,
+        "factor2_pct": 92.3076923076923,
+        "within_50pct": 92.3076923076923,
+        "bias_log_ratio": 0.002119216736590155
+      },
+      "Vega": {
+        "label": "Vega",
+        "n": 8,
+        "mdape_pct": 35.31940137209674,
+        "med_abs_log_error": 0.4360915141378887,
+        "factor2_pct": 75.0,
+        "within_50pct": 75.0,
+        "bias_log_ratio": -0.43977895899865527
+      },
+      "Volta": {
+        "label": "Volta",
+        "n": 49,
+        "mdape_pct": 13.06504742095268,
+        "med_abs_log_error": 0.14001001848444816,
+        "factor2_pct": 83.6734693877551,
+        "within_50pct": 81.63265306122449,
+        "bias_log_ratio": -0.271429628098661
+      }
+    }
+  }
+}

@@ -1,6 +1,10 @@
 # Used GPU price/performance for LLM inference — market snapshots
 
-This repository contains two dated used-GPU market analyses built on the same methodology and interactive Plotly notebook style. Both are public, aggregate-only analyses: they contain **no seller identifiers, listing-level records, item URLs or raw page captures**.
+This repository contains two dated used-GPU market analyses built on the same methodology and interactive Plotly notebook style, plus a separate inference-performance study for old GPUs running quantized LLMs with pipeline parallelism.
+
+| Study | Snapshot | Where |
+|---|---|---|
+| **Old-GPU LLM inference predictor** | 2026 sources | [`inference/`](inference/) — [report](inference/REPORT.md) · [sources](inference/SOURCES.md) · [README](inference/README.md) | Both are public, aggregate-only analyses: they contain **no seller identifiers, listing-level records, item URLs or raw page captures**.
 
 | Market | Snapshot | Where |
 |---|---|---|
@@ -23,8 +27,8 @@ Scope: AMD and NVIDIA GPUs with **≥16GB VRAM**, Pascal or newer, used Buy-It-N
 
 ### Start here
 
-- **[gpu_comparison.ipynb](gpu_comparison.ipynb)** — interactive Plotly notebook: each performance metric vs cost, derived value metrics vs cost, and a combined 3D value plot (VRAM/£100 × GB/s per £ × TFLOPS per £). Hover for concise specs and value ratios, zoom, toggle legend entries and rotate the 3D chart.
-- **[gpu_comparison_interactive.html](gpu_comparison_interactive.html)** — self-contained offline HTML of all eight interactive charts (Plotly.js inlined), including the 3D value plot.
+- **[gpu_comparison.ipynb](gpu_comparison.ipynb)** — interactive Plotly notebook: each performance metric vs cost, derived value metrics vs cost, a combined 3D value plot (VRAM/£100 × GB/s per £ × TFLOPS per £), and a 2D predicted single-user LLM prefill plot (VRAM per unit of price × predicted prefill tok/s from the old-GPU inference study). Hover for details, zoom, toggle legend entries and rotate the 3D chart.
+- **[gpu_comparison_interactive.html](gpu_comparison_interactive.html)** — self-contained offline HTML of all nine interactive charts (Plotly.js inlined), including the 3D value plot and the predicted-prefill 2D chart.
 - **[REPORT.md](REPORT.md)** — full written analysis: key findings, MI50/V100/MI100 deep dive, practical picks, full 48-GPU table, methodology and caveats.
 - **[FP16_AUDIT.md](FP16_AUDIT.md)** — per-card peak dense compute audit (FP16/BF16/TF32/FP32) and sources. Confirms MI50's 26.5 TFLOPS is **dense packed vector FP16**, and that the Tesla P40 is scored on **FP32 11.76 TFLOPS** rather than its 0.183 TFLOPS FP16 rate.
 - **[data/processed/gpu_comparison.xlsx](data/processed/gpu_comparison.xlsx)** — formatted workbook (Main comparison, Low sample, Sample summary).
@@ -66,7 +70,7 @@ jupyter nbconvert --to notebook --execute --inplace gpu_comparison.ipynb  # refr
 
 | Path | What it is |
 |---|---|
-| `gpu_comparison.ipynb` | Executed interactive Plotly notebook (8 charts including the 3D value plot) |
+| `gpu_comparison.ipynb` | Executed interactive Plotly notebook (9 charts including the 3D value plot and the predicted-prefill 2D chart) |
 | `gpu_comparison_interactive.html` | Offline self-contained HTML of the 8 interactive charts |
 | `REPORT.md` | Main report |
 | `FP16_AUDIT.md` | Per-card peak dense compute audit (FP16/BF16/TF32/FP32) and sources |
